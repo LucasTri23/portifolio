@@ -47,13 +47,22 @@ h3{font-size:clamp(30px,3.3vw,50px);letter-spacing:-.055em}
 .shot{overflow:hidden}
 .shot img{display:block;width:100%;transition:transform .7s}
 .project:hover img{transform:scale(1.04)}
-#sobre,footer{background:var(--blue);color:white;padding:85px 0}
+#sobre{background:var(--blue);color:white;padding:85px 0}
 .split img{width:64%;transform:rotate(-5deg);border:10px solid white}
 .split p{color:white;margin-top:20px}
 article{padding:32px 0;border-top:var(--line)}
 #processo p{max-width:65ch}
-footer .wrap{flex-wrap:wrap;gap:20px}
-footer h2{width:100%}
+.cta,footer{background:#101012;color:var(--paper)}
+.cta{position:relative;overflow:hidden;text-align:center;padding:clamp(72px,9vw,145px) 0}
+.echo{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%) rotate(-8deg);white-space:nowrap;font-size:clamp(165px,22vw,410px);letter-spacing:-.08em;font-weight:950;color:transparent;-webkit-text-stroke:1px #ffffff20}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(37px,10.8vw,112px);margin-bottom:25px}
+.cta em{color:#c8f53b;font-style:normal}
+.cta p{color:#ddd;margin:0 auto 32px}
+.cta a{display:inline-flex;align-items:center;gap:10px;background:#25d366;color:#101012;padding:17px 26px;border-radius:50px;font-size:clamp(16px,2vw,22px);font-weight:750;transition:transform .3s,background .3s}
+.cta svg{position:static;width:1.35em;stroke-width:1.7}
+.cta a:hover{background:#65ed96;transform:translateY(-4px)}
+footer .wrap{flex-wrap:wrap;gap:14px;border-top:1px solid #ffffff30;padding:26px 0;font-size:14px}
 footer a:hover{color:white;text-decoration:underline}
 @media(max-width:920px){
  nav{font-size:14px}nav div{gap:14px}
@@ -70,7 +79,7 @@ footer a:hover{color:white;text-decoration:underline}
  .button{padding:14px 4vw}
  .album{width:min(70%,320px);transform:none}
  .star{font-size:23vw}
- section.wrap,#sobre,footer{padding:42px 0}
+ section.wrap,#sobre{padding:42px 0}
  .project>div+div{padding:0}
  .project{margin-top:34px}
  .split img{margin:10px auto 30px}
