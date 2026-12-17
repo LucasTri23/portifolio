@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Lucas</title>
+  <rect width="32" height="32" rx="8" fill="#244cf5"/>
+  <path fill="#f8f6ef" d="M6 6h6v14h7v6H6z"/>
+  <circle cx="24" cy="23" r="3.25" fill="#c8f53b"/>
+</svg>
