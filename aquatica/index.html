@@ -3,183 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#071A4A">
 <meta name="description" content="Proposta de site para a Aquática: modalidades, horários, planos e aula experimental agendada pelo WhatsApp.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Proposta · Site da Aquática">
-<meta property="og:description" content="Um site pensado pra transformar visita em matrícula: modalidades, horários, planos e aula experimental pelo WhatsApp.">
-<meta property="og:image" content="og.jpg">
-<title>Proposta · Site da Aquática</title>
+<meta property="og:title" content="Proposta · Site para a Aquática">
+<meta property="og:description" content="Um site para apresentar a escola, mostrar modalidades, horários e planos e levar quem pesquisa até a aula experimental pelo WhatsApp.">
+<meta property="og:image" content="https://lucastri23.github.io/propostas/aquatica/og.jpg">
+<title>Proposta · Site para a Aquática</title>
 <link rel="icon" href="logo-aquatica.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0B0B0C; --bg2:#141416; --bg3:#1D1D21;
-  --paper:#F2EFE7; --ink:#101012;
-  --acc:#C8F53B; --acc-d:#5E8A00;
-  --wa:#25D366;
-  --aq:#1230D8; --aq2:#0A5FC7; --aql:#3FB8FF;
-  --mut:#9A9AA2; --line:rgba(255,255,255,.1);
+  --blue:#0E22D8; --blue-2:#2A45F0; --navy:#071A4A; --navy-2:#0C2463;
+  --aqua:#2FB8F5; --aqua-2:#7FD6FF; --sky:#D6F0FF; --foam:#F2F9FF;
+  --sun:#FFC83D; --wa:#25D366;
+  --ink:#0B1A3A; --ink-2:#4A5B80; --line:rgba(11,26,58,.12);
+  --head:Montserrat,system-ui,sans-serif; --sans:"Nunito Sans",system-ui,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   --mx:0; --my:0;
+  --t-xl:120px; --t-l:84px; --lead:27px; --sm:21px; --xs:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#fff;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-html,body{position:fixed;inset:0;width:100%;overscroll-behavior:none}
+html,body{height:100%;background:var(--navy);overflow:hidden;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 a{color:inherit;text-decoration:none}
-i{font-style:normal}
+em{font-style:italic;color:var(--blue)}
 
-/* ---------- stage ---------- */
-#viewport{position:fixed;inset:0;overflow:hidden;touch-action:none}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.touch .word,.touch .blr{filter:none!important}
-.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--bg);color:#fff}
-.slide.light{background:var(--paper);color:var(--ink)}
+/* ================= PALCO ================= */
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--foam)}
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:var(--foam);padding:120px 140px 130px;display:grid;align-content:center}
 .slide.active{visibility:visible}
-.slide:not(.active) *{transition:none!important;animation-play-state:paused}
-.noise{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(circle at 70% 40%,#000,transparent 75%);-webkit-mask-image:radial-gradient(circle at 70% 40%,#000,transparent 75%);opacity:.5}
-.light .noise{background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px)}
-.in{position:absolute;left:110px;right:110px;top:150px;bottom:120px}
+.slide:not(.active) *{animation-play-state:paused}
+.slide.dark{background:var(--navy);color:#fff}
+.slide.blue{background:linear-gradient(160deg,var(--blue-2),var(--blue) 45%,#0A17A8);color:#fff}
+.dark em,.blue em{color:var(--aqua-2)}
+.caus::after{content:"";position:absolute;inset:-20%;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='.012 .02' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -9 4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");animation:drift 30s linear infinite}
+.slide:not(.dark):not(.blue).caus::after{filter:invert(1);opacity:.018}
+@keyframes drift{to{transform:translate(-200px,-120px)}}
+.waves-bg{position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;opacity:.5}
+.waves-bg svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:wv 14s linear infinite}
+.waves-bg svg:nth-child(2){animation-duration:22s;animation-direction:reverse;opacity:.6;bottom:-30px}
+@keyframes wv{to{transform:translateX(-50%)}}
+.waves-bg path{fill:var(--sky)}
+.dark .waves-bg path{fill:var(--navy-2)}
+.blue .waves-bg path{fill:rgba(255,255,255,.08)}
 
-/* ---------- reveals ---------- */
-.rv{opacity:0;transition:opacity .9s var(--ease) var(--d,0s),transform 1.1s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s),clip-path 1.2s var(--ease) var(--d,0s)}
-.up{transform:translateY(70px)} .down{transform:translateY(-70px)}
-.lft{transform:translateX(-110px)} .rgt{transform:translateX(140px)}
-.zm{transform:scale(.82)} .blr{filter:blur(14px)}
+/* ================= REVEALS ================= */
+.rv{opacity:0;transition:opacity .9s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s),filter 1s var(--ease) var(--d,0s)}
+.up{transform:translateY(60px)} .lf{transform:translateX(-90px)} .rt{transform:translateX(120px)}
+.zm{transform:scale(.86)}
 .slide.active .rv{opacity:1;transform:none;filter:none}
-.px{translate:calc(var(--mx) * var(--dp,10) * 1px) calc(var(--my) * var(--dp,10) * 1px);transition:translate .6s var(--ease)}
+.px{translate:calc(var(--mx) * var(--dp,10) * 1px) calc(var(--my) * var(--dp,10) * 1px);transition:translate .8s var(--ease)}
+.ln{display:block;overflow:hidden;padding:.08em 0 .06em;margin:-.08em 0 -.06em}
+.ln > span{display:inline-block;transform:translateY(115%);transition:transform 1.2s var(--ease) var(--d,0s)}
+.slide.active .ln > span{transform:none}
 
-/* ---------- typography ---------- */
-.kick{display:flex;align-items:center;gap:16px;font-weight:700;font-size:21px;letter-spacing:.32em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
-.kick::before{content:"";width:48px;height:3px;background:currentColor}
-.light .kick{color:var(--acc-d)}
-.ttl{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:112px;line-height:.98;letter-spacing:.005em}
-.ttl em{font-style:normal;color:var(--acc)}
-.light .ttl em{display:inline-block;color:var(--ink);background:var(--acc);padding:.06em .14em 0;line-height:.96;margin-top:.1em}
-.lead{font-size:29px;line-height:1.5;color:#c9c9cf;font-weight:400}
-.lead strong{color:#fff;font-weight:600}
-.light .lead{color:#3c3c43} .light .lead strong{color:var(--ink)}
-.word{display:inline-block;opacity:0;transform:translateY(.6em);filter:blur(6px);transition:all .7s var(--ease)}
-.slide.active .word{opacity:1;transform:none;filter:none}
-.uline{height:5px;width:260px;border-radius:3px;background:linear-gradient(90deg,var(--acc),rgba(200,245,59,0));transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) var(--d,0s);margin:30px 0}
-.slide.active .uline{transform:scaleX(1)}
-.light .uline{background:linear-gradient(90deg,var(--ink),rgba(0,0,0,0))}
+/* ================= TIPOGRAFIA ================= */
+.eyebrow{font:800 var(--xs)/1 var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.eyebrow::before{content:"";width:46px;height:3px;border-radius:3px;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease) .2s}
+.slide.active .eyebrow::before{transform:none}
+.dark .eyebrow,.blue .eyebrow{color:var(--aqua-2)}
+.ttl{font:800 var(--t-l)/1.02 var(--head);letter-spacing:-.025em}
+.lead{font-size:var(--lead);line-height:1.5;color:var(--ink-2)}
+.dark .lead,.blue .lead{color:rgba(255,255,255,.8)}
+.lead b{font-weight:800;color:var(--ink)}
+.dark .lead b,.blue .lead b{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;border:2px dashed var(--aqua);color:var(--blue);font:700 var(--xs) var(--head);letter-spacing:.04em;background:#fff}
 
-/* ---------- chrome ---------- */
-.chrome{position:absolute;left:110px;top:56px;display:flex;align-items:baseline;gap:22px;z-index:5}
-.chrome b{font-family:Anton;font-weight:400;font-size:34px;letter-spacing:.08em}
-.chrome b span{color:var(--acc)}
-.light .chrome b span{color:var(--acc-d)}
-.chrome em{font-style:normal;font-size:17px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
-.light .chrome em{color:#77777f}
-.pgn{position:absolute;right:110px;top:56px;font-family:Anton;font-size:34px;letter-spacing:.06em;z-index:5}
-.pgn span{color:var(--mut);font-size:22px;margin-left:4px}
-
-/* ---------- icons ---------- */
-[data-ic]{display:grid;place-items:center}
-[data-ic] svg{width:100%;height:100%}
-.ic,.ics{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ic{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) calc(var(--d,0s) + .25s)}
+/* ================= ELEMENTOS ================= */
+.ic{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease) var(--d,0s)}
 .slide.active .ic{stroke-dashoffset:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:22px 38px;border-radius:999px;font:800 var(--xs)/1 var(--head);letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--ink);transition:background .4s,color .4s,border-color .4s,transform .4s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn svg{width:22px;height:22px}
+.btn.wh{background:#fff;border-color:#fff;color:var(--blue)}
+.btn.gh{border-color:rgba(255,255,255,.45);color:#fff}
+.btn.gh:hover{background:#fff;color:var(--blue)}
+.pulse{position:relative}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:3px solid #fff;opacity:.6;animation:ping 2s ease-out infinite}
+@keyframes ping{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.08,1.4)}}
+.feat{display:flex;align-items:center;gap:22px;font-size:var(--sm);line-height:1.4}
+.feat .ib{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.08);color:var(--aqua-2);border:1px solid rgba(255,255,255,.16)}
+.feat .ib .ic{width:30px;height:30px}
 
-/* =================== INTRO =================== */
-#intro{position:absolute;inset:0;z-index:50;cursor:pointer}
-#intro .half{position:absolute;inset:0;background:radial-gradient(circle at 45% 45%,#1f2410,var(--bg) 65%);transition:transform 1.3s cubic-bezier(.77,0,.18,1)}
-#intro .h1{clip-path:polygon(0 0,60% 0,40% 100%,0 100%)}
-#intro .h2{clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}
-#intro .seam{position:absolute;left:50%;top:-10%;width:12px;height:120%;margin-left:-6px;background:linear-gradient(var(--acc),#f2ffc4,var(--acc));rotate:10.6deg;opacity:0;box-shadow:0 0 40px 10px rgba(200,245,59,.55)}
-#intro.open .h1{transform:translateX(-75%)}
-#intro.open .h2{transform:translateX(75%)}
-#intro.open .seam{animation:seam .9s ease-out both}
-@keyframes seam{0%{opacity:1;scale:1 0}40%{opacity:1;scale:1 1}100%{opacity:0;scale:3 1}}
-#intro .brand{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;transition:opacity .5s,scale .8s var(--ease)}
-#intro.open .brand{opacity:0;scale:1.4}
-#intro .wm{font-family:Anton;font-size:260px;line-height:1;color:#fff;letter-spacing:.06em;display:flex;justify-content:center;perspective:800px}
-#intro .wm span{display:inline-block;animation:drop .9s var(--ease) both}
-#intro .wm span.dot{color:var(--acc)}
-@keyframes drop{from{transform:translateY(-90px) rotateX(80deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
-#intro .ln{height:5px;width:640px;margin:26px auto 22px;background:var(--acc);animation:grow 1s var(--ease) 1.4s both}
-@keyframes grow{from{transform:scaleX(0)}}
-#intro .ind{font-weight:700;color:#d9dccf;font-size:34px;animation:spread 1.4s var(--ease) 1.6s both;letter-spacing:.5em;padding-left:.5em;text-transform:uppercase;white-space:nowrap}
-@keyframes spread{from{letter-spacing:1.5em;opacity:0;filter:blur(10px)}}
-#intro .skip{position:absolute;bottom:56px;left:50%;translate:-50% 0;color:rgba(255,255,255,.45);font-size:20px;letter-spacing:.2em;text-transform:uppercase;animation:fadein 1s 2.4s both;white-space:nowrap}
-#intro.open .skip{opacity:0}
-@keyframes fadein{from{opacity:0}}
+/* ================= INTRO ================= */
+#intro{position:fixed;inset:0;z-index:90;cursor:pointer;background:var(--navy);overflow:hidden;transition:transform 1.3s cubic-bezier(.77,0,.18,1)}
+#intro.open{transform:translateY(100%)}
+#intro .water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(var(--aqua),var(--blue) 70%);animation:fill 2.4s cubic-bezier(.65,0,.35,1) .3s forwards}
+@keyframes fill{to{height:48%}}
+#intro .water svg{position:absolute;left:0;bottom:calc(100% - 2px);width:200%;height:60px;animation:wv 5s linear infinite}
+#intro .water svg path{fill:var(--aqua)}
+#intro .water svg.b{animation-duration:8s;animation-direction:reverse;opacity:.5;height:80px}
+#intro .bub{position:absolute;bottom:-20px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-60vh);opacity:0}}
+#intro .brand{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;color:#fff;width:min(92vw,620px);z-index:2}
+#intro .logo{width:min(54vw,280px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:#fff;display:grid;place-items:center;padding:12%;box-shadow:0 0 0 10px rgba(255,255,255,.12),0 30px 80px -20px rgba(0,0,0,.6);opacity:0;animation:pop 1s cubic-bezier(.2,1.4,.4,1) .9s forwards}
+#intro .logo img{width:100%}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-20deg)}to{opacity:1;transform:none}}
+#intro .kind{margin-top:34px;font:800 min(7vw,40px)/1.1 var(--head);letter-spacing:-.01em;opacity:0;animation:fade 1s ease 2s forwards}
+#intro .who{margin-top:12px;font:700 min(3.2vw,14px)/1 var(--head);letter-spacing:.3em;text-transform:uppercase;color:var(--sky);opacity:0;animation:fade 1s ease 2.3s forwards}
+#intro .skip{position:absolute;bottom:6vh;left:0;right:0;text-align:center;font:700 12px var(--head);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8);opacity:0;animation:fade 1s ease 2.8s forwards;z-index:2}
+@keyframes fade{to{opacity:1}}
 
-/* =================== WIPE =================== */
-#wipe{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
-#wipe b{position:absolute;top:-20%;height:140%;left:-30%;width:160%;transform:translateX(3200px) skewX(-22deg)}
-#wipe .b1{background:var(--acc);width:30%;left:35%}
-#wipe .b2{background:var(--bg3)}
-#wipe .b3{background:var(--aql);width:6%;left:20%}
-#wipe.run .b1{animation:wipe 1.05s cubic-bezier(.7,0,.25,1) both}
-#wipe.run .b2{animation:wipe 1.05s cubic-bezier(.7,0,.25,1) .07s both}
-#wipe.run .b3{animation:wipe 1.05s cubic-bezier(.7,0,.25,1) .14s both}
-#wipe.back b{transform:translateX(-3600px) skewX(-22deg)}
-#wipe.run.back b{animation-name:wipeb}
-@keyframes wipe{0%{transform:translateX(3200px) skewX(-22deg)}45%,55%{transform:translateX(0) skewX(-22deg)}100%{transform:translateX(-3600px) skewX(-22deg)}}
-@keyframes wipeb{0%{transform:translateX(-3600px) skewX(-22deg)}45%,55%{transform:translateX(0) skewX(-22deg)}100%{transform:translateX(3200px) skewX(-22deg)}}
-#wipe .wl{position:absolute;left:50%;top:50%;translate:-50% -50%;font-family:Anton;font-size:150px;letter-spacing:.06em;color:#fff;opacity:0}
-#wipe .wl span{color:var(--acc)}
-#wipe.run .wl{animation:wl 1.05s ease both .1s}
-@keyframes wl{0%,30%{opacity:0;scale:.6}48%,58%{opacity:1;scale:1}75%,100%{opacity:0;scale:1.3}}
+/* ================= TRANSIÇÃO (onda) ================= */
+#wipe{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+#wipe b{position:absolute;left:0;right:0;top:0;height:130%;transform:translateY(120%)}
+#wipe b svg{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:90px;animation:wv 2s linear infinite}
+#wipe .w1{background:var(--aqua)} #wipe .w1 path{fill:var(--aqua)}
+#wipe .w2{background:var(--blue)} #wipe .w2 path{fill:var(--blue)}
+#wipe .w3{background:var(--navy)} #wipe .w3 path{fill:var(--navy)}
+#wipe.run .w1{animation:wup 1.15s cubic-bezier(.7,0,.25,1) both}
+#wipe.run .w2{animation:wup 1.15s cubic-bezier(.7,0,.25,1) .06s both}
+#wipe.run .w3{animation:wup 1.15s cubic-bezier(.7,0,.25,1) .12s both}
+@keyframes wup{0%{transform:translateY(120%)}45%,55%{transform:translateY(-8%)}100%{transform:translateY(-180%)}}
+#wipe.back b svg{bottom:auto;top:calc(100% - 1px);transform:scaleY(-1)}
+#wipe.run.back b{animation-name:wdn}
+@keyframes wdn{0%{transform:translateY(-180%)}45%,55%{transform:translateY(-22%)}100%{transform:translateY(120%)}}
+#wipe .wl{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:22px;opacity:0}
+#wipe .wl img{width:100%}
+#wipe.run .wl{animation:wpm 1.15s ease both .1s}
+@keyframes wpm{0%,30%{opacity:0;transform:scale(.6) rotate(-20deg)}48%,58%{opacity:1;transform:none}80%,100%{opacity:0;transform:scale(1.2) rotate(10deg)}}
 
-/* =================== PHONE MOCKUP (site da Aquática) =================== */
-.phone{position:relative;width:400px;height:820px;border-radius:60px;background:#050505;padding:13px;box-shadow:0 0 0 2px #2b2b30,0 60px 120px -40px rgba(0,0,0,.8),0 0 0 9px #111113;flex:none}
-.phone::before{content:"";position:absolute;left:50%;top:24px;width:118px;height:32px;margin-left:-59px;border-radius:20px;background:#050505;z-index:20}
+/* ================= UI ================= */
+#progress{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--aqua),var(--blue));z-index:60;transition:width .9s var(--ease);width:0}
+#ui{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:60;display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:999px;background:rgba(7,26,74,.88);color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.3);transition:opacity .5s,translate .5s var(--ease)}
+#ui.hide{opacity:0;translate:-50% 30px;pointer-events:none}
+#ui .nb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background .25s}
+#ui .nb:hover{background:var(--blue)}
+#ui .nb svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#dots{display:flex;gap:7px;align-items:center}
+#dots button{position:relative;width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.35);transition:width .5s var(--ease),background .3s}
+#dots button.on{width:34px;background:var(--aqua)}
+#dots button:hover{background:#fff}
+#dots button span{position:absolute;bottom:24px;left:50%;translate:-50% 6px;white-space:nowrap;background:#fff;color:var(--ink);font:700 12px var(--head);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s}
+#dots button:hover span{opacity:1;translate:-50% 0}
+#count{font:700 13px var(--head);letter-spacing:.1em;min-width:58px;text-align:center;opacity:.85}
+
+/* ================= S1 CAPA ================= */
+#s1{grid-template-columns:1fr 780px;gap:60px;align-items:center}
+#s1 .logo{height:120px;margin-bottom:44px;display:block}
+#s1 .ttl{font-size:var(--t-xl);line-height:.98}
+#s1 .lead{margin-top:40px;max-width:820px}
+#s1 .by{margin-top:54px;display:flex;align-items:center;gap:22px;font:700 var(--xs) var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+#s1 .by i{width:60px;height:3px;border-radius:3px;background:var(--aqua)}
+#s1 .vis{position:relative;height:820px}
+.pool{position:absolute;right:40px;top:40px;width:720px;height:720px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#6AD6FF,#1C8CE8 50%,#0E3FC9);box-shadow:inset 0 0 0 16px #fff,inset 0 0 60px 30px rgba(7,26,74,.25),0 60px 110px -40px rgba(7,26,74,.6)}
+.pool .cx{position:absolute;inset:-30%;opacity:.3;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='.018 .026' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -11 4.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");animation:drift 18s linear infinite}
+.pool .cx.b{animation-duration:26s;animation-direction:reverse;opacity:.18}
+.pool .lane{position:absolute;left:-10%;right:-10%;height:10px;border-radius:10px;background:repeating-linear-gradient(90deg,#fff 0 22px,var(--sun) 22px 44px);box-shadow:0 6px 10px -4px rgba(7,26,74,.4);transform:rotate(-8deg)}
+.pool .lane.l1{top:30%} .pool .lane.l2{top:56%} .pool .lane.l3{top:82%}
+.pool .swim{position:absolute;top:40%;left:-120px;width:110px;height:60px;color:#fff;animation:swim 9s linear infinite}
+.pool .swim.s2{top:66%;animation-duration:12s;animation-delay:-5s;width:90px}
+.pool .swim svg{width:100%;height:100%;animation:bob 1s ease-in-out infinite alternate}
+.pool .swim::before{content:"";position:absolute;right:90%;top:50%;width:160px;height:16px;margin-top:-4px;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55))}
+@keyframes swim{from{transform:translateX(0) rotate(-8deg)}to{transform:translateX(980px) rotate(-8deg)}}
+@keyframes bob{to{transform:translateY(-6px) rotate(3deg)}}
+.pool .bb{position:absolute;bottom:-20px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:rise 6s linear infinite}
+#s1 .ring{position:absolute;left:-100px;top:-70px;width:240px;height:240px;animation:spin 26s linear infinite}
+#s1 .ring text{font:800 17px var(--head);letter-spacing:3.4px;text-transform:uppercase;fill:var(--blue)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;background:#fff;border-radius:24px;padding:22px 30px;box-shadow:0 30px 60px -30px rgba(11,26,58,.55);animation:float 4s ease-in-out infinite alternate}
+.badge .st{color:#F5A400;letter-spacing:.14em;font-size:20px}
+.badge strong{display:block;font:900 60px/1 var(--head);color:var(--ink);letter-spacing:-.03em}
+.badge span{font:600 15px var(--sans);color:var(--ink-2)}
+.badge.ig{display:flex;align-items:center;gap:16px;animation-delay:-2s}
+.badge.ig i{width:54px;height:54px;border-radius:16px;background:linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7);display:grid;place-items:center;color:#fff;flex:none}
+.badge.ig i svg{width:30px;height:30px}
+.badge.ig strong{font-size:40px}
+#s1 .b1{left:0;bottom:90px}
+#s1 .b2{right:0;top:10px}
+@keyframes float{to{transform:translateY(-16px)}}
+
+/* ================= S2 MOMENTO ================= */
+#s2{grid-template-columns:1fr 700px;gap:110px;align-items:center}
+#s2 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:60px;border-top:1px solid rgba(255,255,255,.16)}
+#s2 .stat{padding:32px 24px 0 0}
+#s2 .stat + .stat{padding-left:24px;border-left:1px solid rgba(255,255,255,.16)}
+#s2 .stat strong{display:block;font:900 70px/1 var(--head);color:var(--aqua-2);letter-spacing:-.03em;white-space:nowrap}
+#s2 .stat > span{display:block;margin-top:8px;font:700 14px var(--head);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+#s2 .lead{margin-top:50px;max-width:940px}
+.gcard{background:#fff;border-radius:26px;padding:38px 40px;box-shadow:0 50px 90px -40px rgba(0,0,0,.6);font-family:Arial,Helvetica,sans-serif;color:#202124}
+.gcard .hd{display:flex;gap:20px;align-items:center}
+.gcard .hd img{width:96px;height:96px;object-fit:contain;border-radius:18px;border:1px solid #eee;padding:8px}
+.gcard h4{font:400 30px/1.2 Arial,sans-serif;color:#202124}
+.gcard .rate{display:flex;align-items:center;gap:10px;margin:8px 0 2px;font-size:19px}
+.gcard .rate b{color:#E7711B;letter-spacing:2px}
+.gcard .cat{font-size:18px;color:#70757a}
+.gcard .acts{display:flex;gap:12px;margin:26px 0;padding-bottom:26px;border-bottom:1px solid #eee}
+.gcard .acts span{flex:1;text-align:center;font-size:15px;color:#1a73e8;padding:12px 0;border:1px solid #dadce0;border-radius:999px}
+.gcard .acts span.no{color:#b5b9bf;border-style:dashed}
+.gcard dl{display:grid;grid-template-columns:130px 1fr;gap:12px 10px;font-size:18px;line-height:1.35}
+.gcard dt{font-weight:bold}
+.gcard dd{color:#4d5156}
+.gcard dd b{color:#188038;font-weight:normal}
+.gcard .missing{position:relative;margin-top:26px;display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:14px;color:#1a73e8;font-size:19px;background:#F3F7FE}
+.gcard .missing::after{content:"";position:absolute;inset:-6px;border:3px solid var(--aqua);border-radius:18px;animation:ping 2s ease-out infinite}
+.gnote{margin-top:24px;text-align:center;font:700 var(--sm) var(--head);color:var(--aqua-2)}
+
+/* ================= S3 ENTREGAS ================= */
+#s3 .ttl{font-size:76px}
+#s3 .head{display:grid;grid-template-columns:1fr 560px;gap:80px;align-items:end}
+#s3 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.tile{position:relative;display:flex;align-items:center;gap:20px;background:#fff;border-radius:22px;padding:24px 26px;box-shadow:0 24px 50px -36px rgba(11,26,58,.6);transition:transform .5s var(--ease),background .4s,color .4s}
+.tile:hover{transform:translateY(-8px);background:var(--blue);color:#fff}
+.tile .ib{width:62px;height:62px;border-radius:18px;background:var(--sky);color:var(--blue);display:grid;place-items:center;flex:none;transition:background .4s,color .4s}
+.tile:hover .ib{background:rgba(255,255,255,.14);color:#fff}
+.tile .ic{width:32px;height:32px}
+.tile b{font:800 23px/1.15 var(--head);display:block;letter-spacing:-.01em}
+.tile span{font-size:16px;color:var(--ink-2);line-height:1.4;display:block;margin-top:4px}
+.tile:hover span{color:rgba(255,255,255,.8)}
+.tile .pk{position:absolute;right:18px;top:-12px;font:800 12px var(--head);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:8px;background:var(--sun);color:var(--ink);margin:0}
+.tile .pk.p3{background:var(--navy);color:#fff}
+
+/* ================= S4 DEMO ================= */
+#s4{grid-template-columns:1fr 760px;gap:60px;align-items:center}
+#s4 .steps{display:flex;flex-direction:column;gap:14px;margin-top:40px}
+.stp{display:flex;align-items:center;gap:24px;padding:18px 26px;border-radius:22px;border:1.5px solid rgba(255,255,255,.18);transition:background .5s var(--ease),border-color .5s,transform .5s var(--ease)}
+.stp b{flex:none;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font:800 22px var(--head);transition:.4s}
+.stp div{font-size:21px;line-height:1.35;color:rgba(255,255,255,.75)}
+.stp div strong{display:block;color:#fff;font:800 25px/1.2 var(--head)}
+#s4 .stp.on{background:#fff;border-color:#fff;transform:translateX(16px)}
+#s4 .stp.on b{background:var(--blue);border-color:var(--blue);color:#fff}
+#s4 .stp.on div{color:var(--ink-2)} #s4 .stp.on div strong{color:var(--ink)}
+#s4 .phc{position:relative;display:grid;place-items:center;height:860px}
+#s4 .ring2{position:absolute;width:780px;height:780px;border-radius:50%;border:2px dashed rgba(255,255,255,.25);animation:spin 60s linear infinite}
+#s4 .glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(127,214,255,.45),transparent 65%)}
+#s4 .phnote{position:absolute;bottom:-6px;left:0;right:0;text-align:center;font:700 14px var(--head);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* celular simulado */
+.phone{position:relative;width:400px;height:820px;border-radius:60px;background:#050814;padding:13px;box-shadow:0 0 0 2px #1d2550,0 60px 120px -40px rgba(0,0,0,.8),0 0 0 9px #0b1030;flex:none}
+.phone::before{content:"";position:absolute;left:50%;top:24px;width:118px;height:32px;margin-left:-59px;border-radius:20px;background:#050814;z-index:20}
 .scr{position:relative;width:100%;height:100%;border-radius:48px;overflow:hidden;background:#fff}
-.app{position:absolute;inset:0;color:#0b1840;font-family:Inter,sans-serif;background:linear-gradient(#eef6ff,#fff 40%)}
-.app .ics{stroke-width:2}
-.ap-st{height:58px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 4px;font-weight:700;font-size:15px}
-.ap-st span:last-child{letter-spacing:2px}
+.app{position:absolute;inset:0;color:#0b1840;font-family:var(--sans);background:linear-gradient(#eef6ff,#fff 40%)}
+.ap-st{height:58px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 4px;font-weight:800;font-size:15px}
 .ap-top{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 10px}
 .ap-top img{height:44px;display:block}
-.ap-rate{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;background:#fff;border-radius:999px;padding:6px 11px;box-shadow:0 4px 14px -6px rgba(18,48,216,.4)}
+.ap-rate{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;background:#fff;border-radius:999px;padding:6px 11px;box-shadow:0 4px 14px -6px rgba(14,34,216,.4)}
 .ap-rate b{color:#f5a400}
-.ap-hero{margin:4px 20px 0;height:150px;border-radius:20px;background:linear-gradient(135deg,var(--aql),var(--aq) 70%);color:#fff;padding:18px 18px;position:relative;overflow:hidden}
-.ap-hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-36px;height:80px;border-radius:50%;background:rgba(255,255,255,.16);animation:wave 4s ease-in-out infinite}
-@keyframes wave{50%{transform:translateX(16px) translateY(-6px)}}
-.ap-hero small{font-size:11px;font-weight:800;letter-spacing:.16em;opacity:.85}
-.ap-hero b{display:block;font-family:Anton;font-weight:400;font-size:28px;line-height:1.05;margin-top:6px;text-transform:uppercase}
-.ap-hero i{position:absolute;left:18px;bottom:16px;z-index:2;background:#fff;color:var(--aq);font-weight:800;font-size:12px;padding:7px 12px;border-radius:999px}
-.ap-sec{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 8px;font-weight:800;font-size:16px}
-.ap-sec span{font-weight:600;font-size:12px;color:#6b7aa8}
+.ap-hero{margin:4px 20px 0;height:150px;border-radius:20px;background:linear-gradient(135deg,var(--aqua),var(--blue) 70%);color:#fff;padding:18px;position:relative;overflow:hidden}
+.ap-hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-36px;height:80px;border-radius:50%;background:rgba(255,255,255,.16);animation:apw 4s ease-in-out infinite}
+@keyframes apw{50%{transform:translateX(16px) translateY(-6px)}}
+.ap-hero small{font:800 11px var(--head);letter-spacing:.16em;opacity:.85}
+.ap-hero b{display:block;font:italic 900 25px/1.05 var(--head);margin-top:6px;text-transform:uppercase}
+.ap-hero i{position:absolute;left:18px;bottom:16px;z-index:2;background:#fff;color:var(--blue);font:800 12px var(--head);font-style:normal;padding:7px 12px;border-radius:999px}
+.ap-sec{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px 8px;font:800 16px var(--head)}
+.ap-sec span{font:600 12px var(--sans);color:#6b7aa8}
 .ap-chips{display:flex;gap:8px;padding:0 20px;overflow:hidden}
-.ap-chips i{flex:none;padding:8px 14px;border-radius:999px;border:1.5px solid #d8e2f5;background:#fff;font-weight:700;font-size:13px;color:#2a3a6b;transition:background .3s,color .3s,border-color .3s}
-.ap-chips i.on{background:var(--aq);color:#fff;border-color:var(--aq)}
+.ap-chips i{flex:none;font-style:normal;padding:8px 14px;border-radius:999px;border:1.5px solid #d8e2f5;background:#fff;font-weight:800;font-size:13px;color:#2a3a6b;transition:background .3s,color .3s,border-color .3s}
+.ap-chips i.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .slots{display:flex;flex-direction:column;gap:9px;padding:4px 20px}
 .slot{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:10px 10px 10px 12px;box-shadow:0 6px 18px -12px rgba(11,24,64,.45);transition:box-shadow .3s,transform .3s var(--ease)}
-.slot .dy{width:44px;height:44px;border-radius:12px;background:#eaf1ff;color:var(--aq);display:grid;place-items:center;font-weight:800;font-size:11px;line-height:1.1;text-align:center;flex:none}
+.slot .dy{width:44px;height:44px;border-radius:12px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:11px;line-height:1.1;text-align:center;flex:none}
 .slot div{flex:1;line-height:1.25}
 .slot div b{display:block;font-size:14px}
 .slot div small{font-size:12px;color:#6b7aa8}
-.slot .ag{font-weight:800;font-size:12px;color:#fff;background:var(--aq);border-radius:10px;padding:8px 10px;transition:background .3s}
-.slot.hit{box-shadow:0 0 0 2px var(--aq),0 10px 24px -12px rgba(18,48,216,.6);transform:scale(1.02)}
+.slot .ag{font-weight:800;font-size:12px;color:#fff;background:var(--blue);border-radius:10px;padding:8px 10px;transition:background .3s}
+.slot.hit{box-shadow:0 0 0 2px var(--blue),0 10px 24px -12px rgba(14,34,216,.6);transform:scale(1.02)}
 .slot.hit .ag{background:var(--wa)}
-.slots.alt .slot:nth-child(1) div b::after{content:""}
 .ap-fab{position:absolute;right:18px;bottom:26px;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(37,211,102,.45)}
-.ap-fab [data-ic]{width:32px;height:32px}
+.ap-fab svg{width:32px;height:32px}
 .dim{position:absolute;inset:0;background:rgba(5,12,40,.45);opacity:0;transition:opacity .5s;pointer-events:none}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.25);padding:14px 22px 30px;transform:translateY(105%);transition:transform .6s var(--ease)}
 .sheet::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#ddd;margin:0 auto 14px}
-.sheet h4{font-weight:800;font-size:19px}
+.sheet h4{font:800 19px var(--head)}
 .sheet > p{font-size:13px;color:#6b7aa8;margin:2px 0 8px}
 .sheet .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eef1f7;font-size:14px}
 .sheet .row span{color:#6b7aa8}
-.sheet .row b{text-align:right}
-.wabtn{margin-top:16px;height:56px;border-radius:14px;background:var(--wa);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
-.wabtn [data-ic]{width:24px;height:24px}
+.wabtn{margin-top:16px;height:56px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.wabtn svg{width:24px;height:24px}
 .st-sheet .dim{opacity:1}
 .st-sheet .sheet{transform:none}
-.wa{position:absolute;inset:0;background:#0b141a;transform:translateX(102%);transition:transform .6s var(--ease);display:flex;flex-direction:column;z-index:6}
-.st-wa .wa{transform:none}
+.wa-scr{position:absolute;inset:0;background:#0b141a;transform:translateX(102%);transition:transform .6s var(--ease);display:flex;flex-direction:column;z-index:6}
+.st-wa .wa-scr{transform:none}
 .wa-h{background:#1f2c34;padding:56px 16px 14px;display:flex;align-items:center;gap:12px;color:#e9edef}
 .wa-h .av{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden}
 .wa-h .av img{width:36px}
-.wa-h b{display:block;font-weight:600;font-size:17px}
+.wa-h b{display:block;font-weight:700;font-size:17px}
 .wa-h small{font-size:13px;color:#8696a0}
 .wa-b{flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:10px}
 .wa-day{align-self:center;background:#182229;color:#8696a0;font-size:12px;padding:5px 12px;border-radius:8px;margin-bottom:4px}
@@ -191,565 +293,379 @@ i{font-style:normal}
 .st-wa .bub.b1{opacity:1;transform:none;transition-delay:.55s}
 .st-wa2 .bub.b2{opacity:1;transform:none}
 .wa-in{margin:0 10px 22px;height:50px;border-radius:25px;background:#1f2c34;color:#8696a0;display:flex;align-items:center;padding:0 18px;font-size:15px}
-.tap{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(200,245,59,.4);border:2px solid rgba(11,24,64,.55);opacity:0;transition:left .7s var(--ease),top .7s var(--ease),opacity .3s;pointer-events:none;z-index:9}
+.tap{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(47,184,245,.4);border:2px solid rgba(11,24,64,.55);opacity:0;transition:left .7s var(--ease),top .7s var(--ease),opacity .3s;pointer-events:none;z-index:9}
 .tap.on{opacity:1}
 .tap.press{animation:press .38s ease}
-@keyframes press{50%{transform:scale(.62);background:rgba(200,245,59,.75)}}
+@keyframes press{50%{transform:scale(.62);background:rgba(47,184,245,.75)}}
 
-/* =================== S1 CAPA =================== */
-#s1 .slab{position:absolute;right:-160px;top:-120px;width:900px;height:1400px;background:var(--acc);transform:skewX(-12deg);overflow:hidden}
-#s1 .slab2{position:absolute;right:760px;top:-120px;width:60px;height:1400px;background:var(--acc);transform:skewX(-12deg);opacity:.9}
-#s1 .slab3{position:absolute;right:850px;top:-120px;width:14px;height:1400px;background:var(--aql);transform:skewX(-12deg);opacity:.9}
-#s1 .slab .big{position:absolute;left:-20px;bottom:40px;font-family:Anton;font-size:340px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(0,0,0,.16);transform:skewX(12deg);white-space:nowrap}
-#s1 .waves{position:absolute;left:-200px;right:-200px;bottom:0;height:420px;transform:skewX(12deg);opacity:.5}
-#s1 .waves path{fill:none;stroke:rgba(0,0,0,.12);stroke-width:3}
-#s1 .left{position:absolute;left:110px;top:150px;width:980px}
-#s1 .ttl{font-size:150px;line-height:1}
-#s1 .lead{max-width:880px;margin-top:6px}
-#s1 .meta{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.22);font-weight:600;font-size:20px;letter-spacing:.04em}
-.chip [data-ic]{width:26px;height:26px;color:var(--acc)}
-.chip.solid{background:#fff;color:var(--ink);border-color:#fff}
-.chip.solid [data-ic]{color:var(--acc-d)}
-.forlogo{display:inline-flex;align-items:center;gap:18px;background:#fff;border-radius:18px;padding:10px 22px 10px 14px;margin-bottom:28px}
-.forlogo img{height:58px;display:block}
-.forlogo span{font-size:15px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6b6b74;border-left:2px solid #e3e3e8;padding-left:18px}
-#s1 .phwrap{position:absolute;right:250px;top:110px;transform:rotate(-6deg) scale(.98);transform-origin:center}
-#s1 .float{animation:flt 6s ease-in-out infinite}
-@keyframes flt{50%{translate:0 -18px}}
-#s1 .tagf{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;background:#fff;color:#111;border-radius:16px;padding:14px 20px;font-weight:700;font-size:22px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
-#s1 .tagf [data-ic]{width:34px;height:34px;color:var(--aq)}
-#s1 .tagf.dk2{background:var(--ink);color:#fff}
-#s1 .tagf.dk2 [data-ic]{color:var(--acc)}
-#s1 .tagf.gr{background:var(--wa);color:#fff}
-#s1 .tagf.gr [data-ic]{color:#fff}
-#s1 .t1{right:610px;top:250px;animation:flt 5s ease-in-out infinite}
-#s1 .t2{right:110px;top:190px;animation:flt 6.5s ease-in-out -2s infinite}
-#s1 .t3{right:700px;top:720px;animation:flt 5.5s ease-in-out -1s infinite}
-#s1 .t4{right:110px;top:820px;animation:flt 7s ease-in-out -3s infinite}
-.hint{position:absolute;right:110px;bottom:60px;z-index:5;color:var(--ink);font-size:20px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
-.hint kbd{display:inline-grid;place-items:center;width:46px;height:46px;border:2px solid currentColor;border-radius:10px;font-family:Anton;font-size:22px;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(8px)}}
+/* ================= S5 INVESTIMENTO ================= */
+#s5{padding-top:90px;padding-bottom:100px}
+#s5 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+#s5 .cards{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:28px;margin-top:50px;align-items:stretch;perspective:1600px}
+.inv{position:relative;border-radius:28px;padding:34px 36px 30px;background:#fff;box-shadow:0 40px 80px -50px rgba(11,26,58,.6);display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.inv.star{background:var(--blue);color:#fff;transform:translateY(-22px);box-shadow:0 50px 90px -40px rgba(14,34,216,.7)}
+.inv .lb{font:800 14px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.inv.star .lb{color:var(--sky)}
+.inv h4{font:800 34px/1.08 var(--head);letter-spacing:-.02em;margin:10px 0 18px}
+.inv .val{font:900 76px/1 var(--head);letter-spacing:-.04em}
+.inv .val small{font:700 22px var(--head);letter-spacing:0;margin-right:6px;vertical-align:28px}
+.inv .once{font:700 14px var(--head);letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:10px}
+.inv ul{list-style:none;display:grid;gap:10px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line);font-size:18px;line-height:1.35}
+.inv.star ul{border-color:rgba(255,255,255,.2)}
+.inv li{display:flex;gap:12px}
+.inv li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.inv.star li::before{background-color:var(--sun);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1A3A' stroke-width='3.4'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.inv li.all{font-weight:800}
+.inv .rib{position:absolute;top:-18px;left:50%;translate:-50% 0;padding:10px 22px;border-radius:999px;background:var(--sun);color:var(--ink);font:800 13px var(--head);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(255,200,61,.9)}
+.inv .plus{margin-top:auto;padding-top:18px;font:italic 700 18px/1.35 var(--head);color:var(--blue)}
+.inv.star .plus{color:var(--sky)}
+#s5 .foot{margin-top:34px;display:flex;gap:40px;font-size:var(--xs);color:var(--ink-2);line-height:1.5}
+#s5 .foot p{flex:1;padding-left:20px;border-left:3px solid var(--aqua)}
+#s5 .foot b{color:var(--ink)}
 
-/* =================== S2 A IDEIA =================== */
-#s2 .head{display:grid;grid-template-columns:1fr 720px;gap:60px;align-items:end}
-.gcard{display:flex;gap:26px;align-items:center;background:var(--bg2);border:1.5px solid var(--line);border-radius:28px;padding:26px 30px}
-.gcard .lg{width:150px;height:150px;border-radius:24px;background:#fff;display:grid;place-items:center;flex:none;padding:14px}
-.gcard .lg img{width:100%}
-.gcard h4{font-family:Anton;font-weight:400;font-size:44px;letter-spacing:.02em;text-transform:uppercase}
-.gcard .rt{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:22px;color:#e7e7ea}
-.gcard .rt b{font-size:30px;font-weight:800}
-.gcard .rt i{color:#fbbc04;font-size:24px;letter-spacing:2px}
-.gcard p{font-size:19px;color:var(--mut);margin-top:6px;line-height:1.45}
-.gcard p strong{color:var(--acc);font-weight:700}
-.flow{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:70px}
-.fl-line{position:absolute;left:68px;right:calc(25% - 98px);top:68px;height:3px;background:repeating-linear-gradient(90deg,var(--acc) 0 14px,transparent 14px 26px);transform-origin:left;transform:scaleX(0);transition:transform 2s var(--ease) .9s}
-.slide.active .fl-line{transform:scaleX(1)}
-.fl-dot{position:absolute;top:58px;left:68px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 8px rgba(200,245,59,.18),0 0 30px var(--acc);opacity:0}
-.slide.active .fl-dot{animation:travel 4.2s cubic-bezier(.65,0,.35,1) 3s infinite}
-@keyframes travel{0%{left:68px;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:calc(75% + 98px);opacity:0}}
-.fn{position:relative}
-.fn .ico{position:relative;width:136px;height:136px;border-radius:36px;background:var(--bg2);border:2px solid rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;z-index:2;transition:background .4s,color .4s,transform .5s var(--ease)}
-.fn .ico [data-ic]{width:64px;height:64px}
-.fn .ico b{position:absolute;right:-12px;top:-12px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--ink);font-family:Anton;font-size:22px;display:grid;place-items:center}
-.fn:hover .ico{background:var(--acc);color:var(--ink);transform:translateY(-8px)}
-.fn.last .ico{background:var(--wa);border-color:var(--wa)}
-.fn h3{font-family:Anton;font-weight:400;font-size:46px;text-transform:uppercase;margin-top:30px;letter-spacing:.01em}
-.fn p{font-size:23px;line-height:1.42;color:var(--mut);margin-top:8px;max-width:380px}
-.pills{display:flex;gap:18px;margin-top:56px;flex-wrap:wrap}
-.pill{display:flex;align-items:center;gap:14px;height:64px;padding:0 28px 0 18px;border-radius:999px;background:var(--bg2);border:1.5px solid var(--line);font-size:22px;font-weight:600}
-.pill [data-ic]{width:34px;height:34px;padding:6px;border-radius:50%;background:var(--acc);color:var(--ink)}
-.pill .ic{stroke-width:3}
+/* ================= S6 MANUTENÇÃO ================= */
+#s6{grid-template-columns:1fr 680px;gap:100px;align-items:center}
+#s6 .feats{margin-top:36px;display:grid;gap:18px}
+.mcard{background:#fff;color:var(--ink);border-radius:30px;padding:44px 46px;box-shadow:0 50px 90px -40px rgba(0,0,0,.6)}
+.mcard h5{font:800 14px var(--head);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.mcard ul{list-style:none;display:grid;gap:12px;font-size:19px;line-height:1.4;margin-bottom:32px}
+.mcard li{display:flex;gap:12px}
+.mcard .yes li::before{content:"✓";color:var(--blue);font-weight:800}
+.mcard .no li{color:var(--ink-2)}
+.mcard .no li::before{content:"—";color:var(--ink-2)}
+.mcard .mprice{font:900 64px/1 var(--head);letter-spacing:-.04em;color:var(--blue);padding-top:26px;border-top:1px solid var(--line)}
+.mcard .mprice small{font:700 22px var(--head);letter-spacing:0;color:var(--ink-2);margin-left:6px}
+.mcard .mfine{margin-top:14px;font-size:15px;line-height:1.5;color:var(--ink-2)}
 
-/* =================== S3 FUNCIONALIDADES =================== */
-#s3 .head{display:grid;grid-template-columns:1fr 720px;gap:60px;align-items:end}
-#s3 .lead{padding-bottom:8px;font-size:26px}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
-.ft{position:relative;display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:24px;padding:24px 26px;box-shadow:0 22px 46px -30px rgba(0,0,0,.35);transition:transform .5s var(--ease),box-shadow .5s}
-.ft [data-ic]{flex:none;width:64px;height:64px;border-radius:18px;background:var(--ink);color:var(--acc);padding:15px}
-.ft h3{font-family:Anton;font-weight:400;font-size:30px;text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
-.ft p{font-size:19px;line-height:1.42;color:#55555d;margin-top:6px}
-.ft:hover{box-shadow:0 34px 56px -30px rgba(0,0,0,.45)}
-.ft.hl{background:var(--ink);color:#fff}
-.ft.hl [data-ic]{background:var(--acc);color:var(--ink)}
-.ft.hl p{color:#b9b9c0}
-.ft .new{position:absolute;right:20px;top:-13px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--acc);color:var(--ink);padding:6px 10px;border-radius:8px}
+/* ================= S7 CONDIÇÕES ================= */
+#s7{grid-template-columns:1fr 900px;gap:90px;align-items:center}
+#s7 .lead{margin-top:34px}
+.terms{background:#fff;border-radius:30px;padding:16px 44px;box-shadow:0 50px 90px -40px rgba(11,26,58,.5)}
+.terms > div{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.terms > div:last-child{border:0}
+.terms dt{display:flex;align-items:center;gap:14px;font:800 24px var(--head)}
+.terms dt .ic{width:30px;height:30px;color:var(--blue)}
+.terms dd{font-size:18.5px;line-height:1.45;color:var(--ink-2)}
+.terms dd b{color:var(--ink)}
 
-/* =================== S4 COMO FUNCIONA =================== */
-#s4 .g{display:grid;grid-template-columns:1fr 720px;gap:40px;height:100%}
-#s4 .lft-c{align-self:center}
-.steps{display:flex;flex-direction:column;gap:14px;margin-top:40px}
-.stp{display:flex;align-items:center;gap:26px;padding:20px 28px;border-radius:22px;border:1.5px solid var(--line);background:transparent;transition:background .5s var(--ease),border-color .5s,transform .5s var(--ease)}
-.stp b{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.25);display:grid;place-items:center;font-family:Anton;font-size:26px;transition:.4s}
-.stp div{font-size:25px;line-height:1.35;color:#bdbdc4;transition:color .4s}
-.stp div strong{display:block;color:#fff;font-weight:700;font-size:28px}
-#s4 .stp.on{background:var(--bg2);border-color:var(--acc);transform:translateX(16px)}
-#s4 .stp.on b{background:var(--acc);border-color:var(--acc);color:var(--ink)}
-#s4 .stp.on div{color:#e6e6ea}
-#s4 .phc{position:relative;display:grid;place-items:center}
-#s4 .glow{position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(63,184,255,.3),transparent 65%);filter:blur(10px)}
-#s4 .ring{position:absolute;width:760px;height:760px;border-radius:50%;border:1.5px dashed rgba(200,245,59,.25);animation:spin 60s linear infinite}
-#s4 .note{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#6d6d75}
-@keyframes spin{to{rotate:360deg}}
+/* ================= S8 ACEITE ================= */
+#s8 .tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:64px}
+#s8 .tl::before,#s8 .tl::after{content:"";position:absolute;left:0;right:0;top:42px;height:10px;border-radius:10px}
+#s8 .tl::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 22px,rgba(255,200,61,.25) 22px 44px)}
+#s8 .tl::after{background:repeating-linear-gradient(90deg,#fff 0 22px,var(--sun) 22px 44px);transform-origin:left;transform:scaleX(0);transition:transform 2.4s var(--ease) .4s}
+#s8.active .tl::after{transform:none}
+.tl .st{position:relative}
+.tl .dot{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font:900 30px var(--head);color:var(--blue);position:relative;z-index:1;box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.tl .st:last-child .dot{background:var(--sun);color:var(--ink)}
+.tl h4{font:800 32px/1.1 var(--head);margin:30px 0 12px}
+.tl p{font-size:19px;line-height:1.55;color:rgba(255,255,255,.8)}
+#s8 .accept{margin-top:70px;display:flex;align-items:flex-end;justify-content:space-between;gap:60px}
+#s8 .ctas{display:flex;gap:16px;flex-wrap:wrap}
+.signs{display:flex;gap:70px}
+.signs div{display:grid;justify-items:center;gap:6px;width:340px}
+.signs i{width:100%;height:2px;background:rgba(255,255,255,.6);margin-bottom:12px;transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease) 1.6s}
+.slide.active .signs i{transform:none}
+.signs b{font:italic 800 28px var(--head)}
+.signs span{font:700 14px var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
 
-/* =================== S5 EXEMPLO =================== */
-#s5 .g{display:grid;grid-template-columns:640px 1fr;gap:70px;height:100%;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:14px;height:72px;padding:0 34px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:800;font-size:22px;letter-spacing:.02em;transition:transform .35s var(--ease),box-shadow .35s;box-shadow:0 14px 34px -14px rgba(200,245,59,.6)}
-.btn [data-ic]{width:26px;height:26px}
-.btn .ic,.btn .ics{stroke-width:2.4}
-.btn:hover{transform:translateY(-4px) scale(1.02)}
-.btn.wsp{background:var(--wa);color:#fff;box-shadow:0 14px 34px -14px rgba(37,211,102,.7)}
-#s5 .url{display:block;margin:36px 0 26px;font-family:Anton;font-size:40px;letter-spacing:.02em;color:#fff}
-#s5 .url span{color:var(--acc)}
-.brw{position:relative;width:1000px;border-radius:22px;background:#1a1a1d;box-shadow:0 60px 120px -40px rgba(0,0,0,.85),0 0 0 1.5px rgba(255,255,255,.08);overflow:hidden;transform:perspective(1800px) rotateY(-8deg);transition:transform .8s var(--ease)}
-.brw:hover{transform:none}
-.brw .bar{height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;background:#202024}
-.brw .bar i{width:14px;height:14px;border-radius:50%;background:#ff5f57}
-.brw .bar i:nth-child(2){background:#febc2e} .brw .bar i:nth-child(3){background:#28c840}
-.brw .bar span{margin-left:18px;flex:1;height:32px;border-radius:10px;background:#2c2c31;color:#a8a8b0;font-size:16px;display:flex;align-items:center;padding:0 16px}
-.brw .vw{position:relative;width:1000px;height:600px;overflow:hidden;background:#0a0a0a}
-.brw .vw .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);font-size:22px;line-height:1.5;padding:40px}
-.brw iframe{position:absolute;left:0;top:0;width:1440px;height:864px;border:0;transform:scale(.6945);transform-origin:0 0;background:transparent}
-#s5 .badge2{position:absolute;right:-20px;bottom:-30px;z-index:3;width:200px;height:200px;border-radius:50%;background:var(--acc);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:Anton;font-size:30px;line-height:1.05;text-transform:uppercase;animation:spin 24s linear infinite}
-#s5 .bwrap{position:relative}
-
-/* =================== S6 INVESTIMENTO =================== */
-#s6 .head{display:grid;grid-template-columns:1fr 760px;gap:60px;align-items:end}
-#s6 .lead{font-size:23px;padding-bottom:8px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
-.plan{position:relative;background:var(--bg2);border:1.5px solid var(--line);border-radius:30px;padding:30px 34px 32px;transition:transform .5s var(--ease),border-color .4s}
-.plan:hover{transform:translateY(-8px)}
-.plan .tg{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.plan h3{font-family:Anton;font-weight:400;font-size:40px;text-transform:uppercase;line-height:1.02;margin-top:8px;min-height:82px}
-.plan .pr{display:flex;align-items:flex-start;gap:8px;font-family:Anton;color:#fff;line-height:.85;margin-top:16px}
-.plan .pr small{font-size:40px;margin-top:10px}
-.plan .pr .count{font-size:118px}
-.plan .ps{font-size:17px;color:var(--mut);margin-top:10px;letter-spacing:.04em}
-.plan ul{list-style:none;margin-top:22px;padding-top:20px;border-top:1.5px solid var(--line);display:flex;flex-direction:column;gap:11px}
-.plan li{display:flex;align-items:flex-start;gap:12px;font-size:19px;line-height:1.35;color:#d5d5da}
-.plan li [data-ic]{flex:none;width:26px;height:26px;padding:5px;border-radius:50%;background:rgba(200,245,59,.16);color:var(--acc);margin-top:1px}
-.plan li .ic{stroke-width:3}
-.plan li.pl{color:#fff;font-weight:600}
-.plan li.pl [data-ic]{background:var(--acc);color:var(--ink)}
-.plan.best{background:linear-gradient(160deg,#1f2a0c,var(--bg2) 55%);border:2px solid var(--acc);transform:translateY(-14px)}
-.plan.best:hover{transform:translateY(-22px)}
-.plan.best .pr{color:var(--acc)}
-.plan .rec{position:absolute;right:26px;top:-17px;background:var(--acc);color:var(--ink);font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:10px}
-.maint{display:flex;align-items:center;gap:28px;margin-top:22px;background:var(--bg2);border:1.5px dashed rgba(255,255,255,.2);border-radius:22px;padding:18px 30px}
-.maint [data-ic]{flex:none;width:56px;height:56px;border-radius:16px;background:var(--bg3);color:var(--aql);padding:13px}
-.maint b{font-family:Anton;font-weight:400;font-size:30px;text-transform:uppercase;white-space:nowrap}
-.maint b span{color:var(--acc)}
-.maint p{font-size:19px;color:#bdbdc4;line-height:1.4}
-.maint p strong{color:#fff}
-
-/* =================== S7 ETAPAS =================== */
-#s7 .head{display:grid;grid-template-columns:1fr 640px;gap:60px;align-items:end}
-#s7 .lead{padding-bottom:10px}
-.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:64px}
-.tl-line{position:absolute;left:44px;right:44px;top:44px;height:4px;background:rgba(0,0,0,.1);border-radius:2px;overflow:hidden}
-.tl-line i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 2.6s var(--ease) .8s}
-.slide.active .tl-line i{transform:scaleX(1)}
-.tp{position:relative}
-.tp .n{position:relative;z-index:2;width:88px;height:88px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;font-family:Anton;font-size:40px;transition:background .4s,color .4s}
-.slide.active .tp .n{animation:lit .5s var(--ease) both;animation-delay:var(--ld)}
-@keyframes lit{to{background:var(--ink);color:var(--acc)}}
-.tp.end .n{border-color:var(--acc-d)}
-.slide.active .tp.end .n{animation-name:lit2}
-@keyframes lit2{to{background:var(--acc);color:var(--ink)}}
-.tp .card{margin-top:28px;background:#fff;border-radius:26px;padding:30px 30px 34px;box-shadow:0 22px 46px -30px rgba(0,0,0,.35);min-height:270px}
-.tp h3{font-family:Anton;font-weight:400;font-size:38px;text-transform:uppercase;line-height:1.05}
-.tp p{font-size:21px;line-height:1.45;color:#55555d;margin-top:10px}
-
-/* =================== S8 CONTATO =================== */
-#s8 .bgword{position:absolute;left:0;top:50%;translate:0 -50%;white-space:nowrap;font-family:Anton;font-size:560px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);display:flex;animation:marq 40s linear infinite}
-#s8 .bgword span{padding-right:120px}
-@keyframes marq{to{transform:translateX(-50%)}}
-#s8 .g{display:grid;grid-template-columns:1fr 680px;gap:80px;height:100%;align-items:center}
-#s8 .ttl{font-size:150px;line-height:.94}
-.me{background:var(--bg2);border:1.5px solid var(--line);border-radius:32px;padding:46px;position:relative;overflow:hidden}
-.me::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(200,245,59,.35),transparent 70%)}
-.me .who{display:flex;align-items:center;gap:26px}
-.me .av{width:110px;height:110px;border-radius:30px;background:var(--acc);color:var(--ink);display:grid;place-items:center;font-family:Anton;font-size:64px;transform:rotate(-4deg)}
-.me h3{font-family:Anton;font-weight:400;font-size:70px;line-height:1;text-transform:uppercase}
-.me .who span{display:block;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:8px}
-.me ul{list-style:none;margin:36px 0 34px;display:flex;flex-direction:column;gap:14px}
-.me li{display:flex;align-items:center;gap:14px;font-size:22px;color:#d5d5da}
-.me li [data-ic]{width:30px;height:30px;color:var(--acc)}
-.me .btn{width:100%;justify-content:center;height:84px;font-size:25px}
-.me .btn [data-ic]{width:32px;height:32px}
-.pulse{position:relative}
-.pulse::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:3px solid var(--wa);animation:pulse 2s ease-out infinite}
-@keyframes pulse{to{transform:scale(1.08,1.4);opacity:0}}
-
-/* =================== UI =================== */
-#progress{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--acc),#effcc0);z-index:60;transition:width .9s var(--ease);width:0}
-#ui{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:999px;background:rgba(20,20,22,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:opacity .5s,translate .5s var(--ease)}
-.touch #ui{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(20,20,22,.92)}
-#ui.hide{opacity:0;translate:-50% 30px;pointer-events:none}
-#ui .nb{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
-#ui .nb:hover{background:var(--acc);color:var(--ink)}
-#ui .nb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#dots{display:flex;gap:8px;align-items:center}
-#dots button{position:relative;width:12px;height:12px;border-radius:6px;background:rgba(255,255,255,.35);transition:width .5s var(--ease),background .3s}
-#dots button.on{width:38px;background:var(--acc)}
-#dots button:hover{background:#fff}
-#dots button span{position:absolute;bottom:26px;left:50%;translate:-50% 6px;white-space:nowrap;background:#fff;color:var(--ink);font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:.25s}
-#dots button:hover span{opacity:1;translate:-50% 0}
-#count{white-space:nowrap;font-weight:700;font-size:14px;letter-spacing:.08em;min-width:62px;text-align:center;opacity:.85}
-
-/* =================== MOBILE (retrato) =================== */
-.mb{display:none}
-.mob .mb{display:inline}
-.mob .dk{display:none!important}
-.mob .in{left:64px;right:64px;top:190px;bottom:auto;transform-origin:top center}
-.mob .chrome{left:64px;top:70px}
-.mob .chrome em{display:none}
-.mob .pgn{right:64px;top:70px}
-.mob .ttl{font-size:var(--mfs,112px)}
-.mob .lead{font-size:36px}
-.mob .kick{font-size:24px}
-.mob .head,.mob .g{display:flex!important;flex-direction:column;align-items:stretch!important;gap:40px!important;height:auto!important}
-
-/* capa */
-.mob #s1 .slab{right:-300px;top:auto;bottom:-300px;width:1500px;height:1050px;transform:skewY(-10deg)}
-.mob #s1 .slab .big,.mob #s1 .waves{display:none}
-.mob #s1 .slab2,.mob #s1 .slab3{display:none}
-.mob #s1 .left{left:64px;right:64px;top:170px;width:auto}
-.mob #s1 .ttl{font-size:124px}
-.mob #s1 .lead{font-size:34px}
-.mob #s1 .meta{margin-top:30px}
-.mob .chip{height:66px;font-size:24px}
-.mob .forlogo img{height:64px}
-.mob .forlogo span{font-size:18px}
-.mob #s1 .phwrap{right:auto;left:50%;top:max(1120px,calc(var(--sh,1700px) - 640px));margin-left:-200px;transform:rotate(-6deg) scale(.86);transform-origin:top center}
-.mob #s1 .t1{right:auto;left:40px;top:auto;bottom:300px}
-.mob #s1 .t2{right:40px;top:auto;bottom:440px}
-.mob #s1 .t3,.mob #s1 .t4{display:none}
-.mob #s1 .tagf{font-size:26px}
-.mob .hint{right:64px;bottom:auto;top:72px;color:#fff;font-size:24px}
-
-/* ideia */
-.mob .gcard .lg{width:130px;height:130px}
-.mob .gcard p{font-size:24px}
-.mob .flow{grid-template-columns:1fr 1fr;gap:50px 40px;margin-top:20px}
-.mob .fl-line,.mob .fl-dot{display:none}
-.mob .fn h3{font-size:52px}
-.mob .fn p{font-size:28px}
-.mob .pills{margin-top:10px}
-.mob .pill{font-size:26px;height:72px}
-
-/* funcionalidades */
-.mob .feats{grid-template-columns:1fr 1fr;gap:18px;margin-top:10px}
-.mob .ft{flex-direction:column;gap:14px;padding:24px}
-.mob .ft h3{font-size:32px}
-.mob .ft p{font-size:24px}
-
-/* como funciona */
-.mob .steps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
-.mob .stp{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
+/* ================= CELULAR (rolagem vertical) ================= */
+html.mob,html.mob body{overflow:auto;height:auto;background:var(--foam)}
+.mob #viewport{position:relative;inset:auto}
+.mob #stage{width:1080px;height:auto;overflow:visible}
+.mob .slide{position:relative;inset:auto;visibility:visible;display:flex;flex-direction:column;gap:70px;padding:170px 80px 170px}
+.mob #ui,.mob #wipe{display:none}
+.mob{--t-xl:112px;--t-l:88px;--lead:38px;--sm:32px;--xs:26px}
+.mob #s1 .logo{height:150px}
+.mob #s1 .by{white-space:normal;letter-spacing:.1em}
+.mob #s1 > div:first-of-type{min-width:0}
+.mob #s1 .vis{height:900px;width:100%}
+.mob .pool{right:auto;left:50%;margin-left:-380px;width:760px;height:760px;top:80px}
+.mob .badge strong{font-size:72px}
+.mob .badge span{font-size:24px}
+.mob .badge.ig strong{font-size:52px}
+.mob #s1 .b1{bottom:0}
+.mob #s1 .ring{left:0;top:0}
+.mob #s2 .stats{grid-template-columns:1fr 1fr}
+.mob #s2 .stat:nth-child(3){border-left:0;padding-left:0}
+.mob #s2 .stat:nth-child(n+3){margin-top:30px}
+.mob #s2 .stat strong{font-size:96px}
+.mob #s2 .stat > span{font-size:20px}
+.mob .gcard{padding:46px}
+.mob .gcard h4{font-size:40px}
+.mob .gcard .rate,.mob .gcard .cat,.mob .gcard dl,.mob .gcard .missing{font-size:26px}
+.mob .gcard dl{grid-template-columns:170px 1fr}
+.mob .gcard .acts span{font-size:21px}
+.mob #s3 .head{display:flex;flex-direction:column;align-items:flex-start;gap:30px}
+.mob #s3 .tiles{grid-template-columns:1fr 1fr;margin-top:0}
+.mob .tile{flex-direction:column;align-items:flex-start;padding:32px 28px}
+.mob .tile b{font-size:32px} .mob .tile span{font-size:23px}
+.mob .tile .pk{font-size:16px}
+.mob #s4 .steps{display:grid;grid-template-columns:1fr 1fr}
+.mob .stp{flex-direction:column;align-items:flex-start;gap:14px;padding:26px}
+.mob .stp div{font-size:25px} .mob .stp div strong{font-size:30px}
 .mob #s4 .stp.on{transform:translateY(-6px)}
-.mob .stp div{font-size:24px}
-.mob .stp div strong{font-size:28px}
-.mob #s4 .phc{height:790px}
-.mob #s4 .phc .phone{transform:scale(.9)}
-.mob #s4 .ring{width:700px;height:700px}
-.mob #s4 .note{bottom:0;font-size:20px}
-
-/* exemplo */
-.mob .brw{width:952px;transform:none}
-.mob .brw .vw{width:952px;height:600px}
-.mob .brw iframe{width:1440px;height:907px;transform:scale(.6611)}
-.mob #s5 .badge2{width:170px;height:170px;font-size:26px;right:10px;bottom:-50px}
-.mob #s5 .url{font-size:44px}
-.mob .btn{height:84px;font-size:26px}
-
-/* investimento */
-.mob .plans{grid-template-columns:1fr;gap:22px;margin-top:10px}
-.mob .plan h3{min-height:0}
-.mob .plan.best{transform:none}
-.mob .plan li{font-size:24px}
-.mob .maint{flex-wrap:wrap;gap:14px 22px}
-.mob .maint p{font-size:24px}
-
-/* etapas */
-.mob .tl{grid-template-columns:1fr 1fr;gap:30px;margin-top:10px}
-.mob .tl-line{display:none}
-.mob .tp .card{min-height:0;margin-top:22px}
-.mob .tp p{font-size:25px}
-
-/* contato */
-.mob #s8 .ttl{font-size:140px}
-.mob #s8 .bgword{font-size:420px}
-.mob .me li{font-size:26px}
-
-/* UI */
-.mob #ui{gap:6px;padding:6px 8px;bottom:calc(12px + env(safe-area-inset-bottom))}
-.mob #ui .nb{width:40px;height:40px}
-.mob #dots{gap:6px}
-.mob #dots button{width:9px;height:9px}
-.mob #dots button.on{width:26px}
-.mob #dots button span{display:none}
-.mob #count{min-width:48px;font-size:12px}
-.mob #intro .wm{font-size:230px}
-.mob #intro .ln{width:620px}
-.mob #intro .ind{font-size:30px;letter-spacing:.3em;padding-left:.3em}
-.mob #intro .skip{bottom:280px;font-size:30px}
-
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.01s!important;transition-duration:.01s!important}
-}
+.mob #s4 .phc{height:900px}
+.mob #s4 .phnote{font-size:20px}
+.mob .feat .ib{width:84px;height:84px}
+.mob #s5 .head{flex-direction:column;align-items:flex-start;gap:30px}
+.mob #s5 .cards{grid-template-columns:1fr;gap:60px}
+.mob .inv.star{transform:none}
+.mob .inv h4{font-size:50px}
+.mob .inv .val{font-size:110px}
+.mob .inv ul{font-size:28px}
+.mob .inv .once,.mob .inv .lb,.mob .inv .rib{font-size:20px}
+.mob .inv .plus{font-size:26px}
+.mob #s5 .foot{flex-direction:column;gap:24px}
+.mob .mcard ul{font-size:28px}
+.mob .mcard h5{font-size:20px}
+.mob .mcard .mprice{font-size:84px}
+.mob .mcard .mfine{font-size:22px}
+.mob .terms > div{grid-template-columns:1fr;gap:10px}
+.mob .terms dt{font-size:36px}
+.mob .terms dd{font-size:28px}
+.mob #s8 .tl{grid-template-columns:1fr;gap:60px}
+.mob #s8 .tl::before,.mob #s8 .tl::after{left:42px;right:auto;width:10px;top:0;bottom:0;height:auto;transform-origin:top}
+.mob #s8 .tl::before{background:repeating-linear-gradient(180deg,rgba(255,255,255,.25) 0 22px,rgba(255,200,61,.25) 22px 44px)}
+.mob #s8 .tl::after{background:repeating-linear-gradient(180deg,#fff 0 22px,var(--sun) 22px 44px);transform:scaleY(0)}
+.mob #s8.active .tl::after{transform:none}
+.mob .tl .st{padding-left:130px}
+.mob .tl .dot{position:absolute;left:0;top:0}
+.mob .tl h4{margin-top:0;font-size:46px}
+.mob .tl p{font-size:28px}
+.mob #s8 .accept{flex-direction:column;align-items:stretch;gap:80px}
+.mob #s8 .ctas{flex-direction:column}
+.mob .btn{padding:34px;font-size:24px}
+.mob .signs{flex-direction:column;gap:70px}
+.mob .signs div{width:auto}
+.mob .signs b{font-size:42px} .mob .signs span{font-size:22px}
+.mb{display:none} .mob .mb{display:inline} .mob .dk{display:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
-<noscript><style>#intro,#wipe,#ui{display:none!important}#s1{visibility:visible}#s1 .rv{opacity:1;transform:none;filter:none;clip-path:none}</style></noscript>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="defs">
+    <symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1.1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm6 15.5c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="swimmer" viewBox="0 0 110 60"><g fill="currentColor"><circle cx="88" cy="22" r="9"/><path d="M8 34c18-4 36-10 52-14 6-1.5 12 0 16 4l-8 6c-3-2-6-2.5-9-1.5L22 40c-6 2-12 1-14-6z"/><path d="M40 26c6-10 16-18 30-20l2 7c-10 2-18 7-24 15z"/></g><path d="M0 50q9-6 18 0t18 0 18 0 18 0 18 0 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".7"/></symbol>
+  </defs>
+</svg>
+
+<!-- INTRO -->
+<div id="intro" title="Clique para começar">
+  <div class="water">
+    <svg class="b" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40 Q 90 0 180 40 T 360 40 T 540 40 T 720 40 T 900 40 T 1080 40 T 1260 40 T 1440 40 V80 H0Z"/></svg>
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 Q 120 0 240 30 T 480 30 T 720 30 T 960 30 T 1200 30 T 1440 30 V60 H0Z"/></svg>
+  </div>
+  <div class="brand">
+    <div class="logo"><img src="logo-aquatica.png" alt="Aquática"></div>
+    <p class="kind">Proposta de site</p>
+    <p class="who">para a Aquática · por Lucas</p>
+  </div>
+  <div class="skip"><span class="dk">clique</span><span class="mb">toque</span> para mergulhar</div>
+</div>
+
+<div id="wipe"><b class="w3"></b><b class="w2"></b><b class="w1"></b><div class="wl"><img src="logo-aquatica.png" alt=""></div></div>
 <div id="progress"></div>
+
 <div id="viewport">
 <div id="stage">
 
-  <!-- ============ INTRO ============ -->
-  <div id="intro" title="Clique para começar">
-    <div class="half h1"></div><div class="half h2"></div><div class="seam"></div>
-    <div class="brand">
-      <div class="wm"><span style="animation-delay:.2s">L</span><span style="animation-delay:.32s">U</span><span style="animation-delay:.44s">C</span><span style="animation-delay:.56s">A</span><span style="animation-delay:.68s">S</span><span class="dot" style="animation-delay:.9s">.</span></div>
-      <div class="ln"></div>
-      <div class="ind">Desenvolvimento Web</div>
+  <!-- ============ 1 · CAPA ============ -->
+  <section class="slide caus" id="s1" data-title="Capa">
+    <div class="waves-bg"></div>
+    <div>
+      <img class="logo rv zm" src="logo-aquatica.png" alt="Aquática">
+      <p class="eyebrow rv lf" style="--d:.2s">Proposta · 17 de dezembro de 2026</p>
+      <h1 class="ttl">
+        <span class="ln"><span style="--d:.3s">Mais alunos</span></span>
+        <span class="ln"><span style="--d:.42s">na <em>piscina</em></span></span>
+        <span class="ln"><span style="--d:.54s">em <em>2027.</em></span></span>
+      </h1>
+      <p class="lead rv up" style="--d:.9s">Um site para apresentar a escola, mostrar <b>modalidades, horários e planos</b> e levar quem pesquisa até a <b>aula experimental</b>, direto no WhatsApp.</p>
+      <p class="by rv up" style="--d:1.1s"><i></i>Preparada por Lucas para a Aquática · válida por 15 dias</p>
     </div>
-    <div class="skip"><span class="dk">clique</span><span class="mb">toque</span> para abrir a proposta</div>
-  </div>
-
-  <!-- ============ WIPE ============ -->
-  <div id="wipe"><b class="b3"></b><b class="b1"></b><b class="b2"></b><div class="wl">LUCAS<span>.</span></div></div>
-
-  <!-- ============ S1 CAPA ============ -->
-  <section class="slide" id="s1" data-title="Capa">
-    <div class="noise"></div>
-    <div class="slab3 rv down" style="--d:.5s"></div>
-    <div class="slab2 rv down" style="--d:.4s"></div>
-    <div class="slab rv rgt" style="--d:.15s">
-      <svg class="waves" viewBox="0 0 1300 420" preserveAspectRatio="none"><path d="M0 120 Q160 70 325 120 T650 120 T975 120 T1300 120"/><path d="M0 220 Q160 170 325 220 T650 220 T975 220 T1300 220"/><path d="M0 320 Q160 270 325 320 T650 320 T975 320 T1300 320"/></svg>
-      <div class="big">MATRÍCULAS 2027</div>
-    </div>
-
-    <div class="left">
-      <div class="forlogo rv lft" style="--d:.25s"><img src="logo-aquatica.png" alt="Aquática"><span>Proposta de site</span></div>
-      <h1 class="ttl rv up" style="--d:.45s">Um site que<br>enche a <em>piscina</em><br>de alunos</h1>
-      <div class="uline" style="--d:.9s"></div>
-      <p class="lead split" data-d="1">Modalidades, horários e planos num só lugar, com a <strong>aula experimental agendada direto no WhatsApp</strong>. Pronto pra temporada de matrículas de 2027.</p>
-      <div class="meta">
-        <span class="chip solid rv up" style="--d:1.6s"><i data-ic="user"></i>Feito por Lucas</span>
-        <span class="chip rv up" style="--d:1.75s"><i data-ic="phone"></i>Pensado pro celular</span>
+    <div class="vis px" style="--dp:-12">
+      <div class="pool rv zm" style="--d:.3s">
+        <div class="cx"></div><div class="cx b"></div>
+        <div class="lane l1"></div><div class="lane l2"></div><div class="lane l3"></div>
+        <div class="swim"><svg><use href="#swimmer"/></svg></div>
+        <div class="swim s2"><svg><use href="#swimmer"/></svg></div>
+        <i class="bb" style="left:20%;width:14px;height:14px;animation-delay:-1s"></i><i class="bb" style="left:48%;width:9px;height:9px;animation-delay:-3s"></i><i class="bb" style="left:70%;width:18px;height:18px;animation-delay:-4.5s"></i><i class="bb" style="left:85%;width:10px;height:10px;animation-delay:-2s"></i>
       </div>
-    </div>
-
-    <div class="phwrap rv up" style="--d:.6s"><div class="float px" style="--dp:-14"><div class="phone-slot" data-steps=""></div></div></div>
-    <div class="tagf t1 rv zm" style="--d:1.2s"><i data-ic="swim"></i>Modalidades</div>
-    <div class="tagf dk2 t2 rv zm" style="--d:1.4s"><i data-ic="clock"></i>Horários</div>
-    <div class="tagf t3 rv zm dk" style="--d:1.6s"><i data-ic="cal"></i>Aula experimental</div>
-    <div class="tagf gr t4 rv zm dk" style="--d:1.8s"><i data-ic="wa"></i>Agenda no WhatsApp</div>
-    <div class="hint rv rgt" style="--d:2.2s"><span class="dk">Avançar</span><span class="mb">Deslize</span> <kbd>→</kbd></div>
-  </section>
-
-  <!-- ============ S2 A IDEIA ============ -->
-  <section class="slide" id="s2" data-title="A ideia">
-    <div class="noise"></div>
-    <div class="in">
-      <div class="head">
-        <div>
-          <div class="kick rv lft" style="--d:.1s">A ideia</div>
-          <h2 class="ttl rv up" style="--d:.2s;--mfs:118px">Do Google<br><em>pra piscina</em></h2>
-        </div>
-        <div class="gcard rv rgt" style="--d:.45s">
-          <div class="lg"><img src="logo-aquatica.png" alt="Aquática"></div>
-          <div>
-            <h4>Aquática</h4>
-            <div class="rt"><b>4,8</b><i>★★★★★</i><span>(11) no Google</span></div>
-            <p>A reputação vocês já têm. <strong>Falta um site à altura</strong> pra transformar quem pesquisa em aluno matriculado.</p>
-          </div>
-        </div>
-      </div>
-      <div class="flow">
-        <div class="fl-line dk"></div><div class="fl-dot dk"></div>
-        <div class="fn rv up" style="--d:.6s"><div class="ico"><i data-ic="search"></i><b>1</b></div><h3>Encontram</h3><p>Pais e alunos acham a Aquática no Google, no Maps ou no Instagram.</p></div>
-        <div class="fn rv up" style="--d:.8s"><div class="ico"><i data-ic="web"></i><b>2</b></div><h3>Conhecem</h3><p>No site veem modalidades, horários, planos e a estrutura.</p></div>
-        <div class="fn rv up" style="--d:1s"><div class="ico"><i data-ic="cal"></i><b>3</b></div><h3>Agendam</h3><p>Marcam a aula experimental em poucos toques, a qualquer hora.</p></div>
-        <div class="fn last rv up" style="--d:1.2s"><div class="ico"><i data-ic="wa"></i><b>4</b></div><h3>Matriculam</h3><p>O pedido chega no WhatsApp e vocês fecham a matrícula.</p></div>
-      </div>
-      <div class="pills">
-        <div class="pill rv up" style="--d:1.5s"><i data-ic="check"></i>Pronto pras matrículas de 2027</div>
-        <div class="pill rv up" style="--d:1.62s"><i data-ic="check"></i>Capta aluno 24h por dia</div>
-        <div class="pill rv up" style="--d:1.74s"><i data-ic="check"></i>Link no Google, no Maps e na bio</div>
-      </div>
+      <svg class="ring rv zm" style="--d:1s" viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text><textPath href="#circ">Natação · Hidroginástica · Aquática ·</textPath></text></svg>
+      <div class="badge b1 rv up" style="--d:1.2s"><span class="st">★★★★★</span><strong>4,8</strong><span>11 avaliações no Google</span></div>
+      <div class="badge ig b2 rv up" style="--d:1.4s"><i><svg><use href="#ig"/></svg></i><div><strong>1.829</strong><span>seguidores no Instagram</span></div></div>
     </div>
   </section>
 
-  <!-- ============ S3 FUNCIONALIDADES ============ -->
-  <section class="slide light" id="s3" data-title="Funcionalidades">
-    <div class="noise"></div>
-    <div class="in">
-      <div class="head">
-        <div>
-          <div class="kick rv lft" style="--d:.1s">O que o site pode ter</div>
-          <h2 class="ttl rv up" style="--d:.2s;--mfs:118px">Tudo que a <em>escola</em><br class="mb"> precisa</h2>
-        </div>
-        <p class="lead split" data-d=".5">Cada parte pensada pra <strong>tirar dúvida antes do WhatsApp</strong> e levar a pessoa até a aula experimental.</p>
+  <!-- ============ 2 · O MOMENTO ============ -->
+  <section class="slide dark caus" id="s2" data-title="O momento">
+    <div class="waves-bg"></div>
+    <div>
+      <p class="eyebrow rv lf">O momento</p>
+      <h2 class="ttl"><span class="ln"><span>Janeiro é <em>temporada</em></span></span><span class="ln"><span style="--d:.12s">de matrícula.</span></span></h2>
+      <div class="stats">
+        <div class="stat rv up" style="--d:.4s"><strong><span class="count" data-to="4.8" data-dec="1" data-delay="600">0</span>★</strong><span>nota no Google</span></div>
+        <div class="stat rv up" style="--d:.5s"><strong><span class="count" data-to="1829" data-delay="700">0</span></strong><span>seguidores</span></div>
+        <div class="stat rv up" style="--d:.6s"><strong><span class="count" data-to="222" data-delay="800">0</span></strong><span>posts no Instagram</span></div>
+        <div class="stat rv up" style="--d:.7s"><strong>0</strong><span>site próprio</span></div>
       </div>
+      <p class="lead rv up" style="--d:.9s">A Aquática já tem <b>reputação e público</b>. Mas quem pesquisa “natação em Matozinhos” encontra vocês no Google sem ter onde ver modalidades, horários e planos, e a dúvida vira mensagem no WhatsApp, <b>uma por uma</b>.</p>
+    </div>
+    <div class="rv rt px" style="--d:.3s;--dp:-10">
+      <div class="gcard">
+        <div class="hd"><img src="logo-aquatica.png" alt=""><div><h4>Aquática</h4><div class="rate">4,8 <b>★★★★★</b> <span style="color:#70757a">(11)</span></div><div class="cat">Escola de natação em Matozinhos</div></div></div>
+        <div class="acts"><span>Rotas</span><span>Ligar</span><span>Salvar</span><span class="no">Site</span></div>
+        <dl>
+          <dt>Endereço:</dt><dd>R. José Vieira Sobrinho, 60 · Cruzeiro, Matozinhos - MG</dd>
+          <dt>Horário:</dt><dd><b>Aberto</b> · Fecha às 21:00</dd>
+          <dt>Telefone:</dt><dd>(31) 97170-8239</dd>
+        </dl>
+        <div class="missing">+ Adicionar site</div>
+      </div>
+      <p class="gnote">Falta o site. É aqui que esta proposta entra.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 · O QUE O SITE TERÁ ============ -->
+  <section class="slide caus" id="s3" data-title="O que o site terá">
+    <div class="head">
+      <div>
+        <p class="eyebrow rv lf">O que o site terá</p>
+        <h2 class="ttl"><span class="ln"><span>Tudo que pais e alunos</span></span><span class="ln"><span style="--d:.12s"><em>querem saber.</em></span></span></h2>
+      </div>
+      <p class="lead rv up" style="--d:.4s">Cada parte pensada para <b>tirar a dúvida antes do WhatsApp</b> e levar a pessoa até a aula experimental.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile rv up" style="--d:.45s"><span class="ib"><svg class="ic" style="--d:.7s"><use href="#i-swim"/></svg></span><div><b>Modalidades</b><span>Natação infantil e adulto, hidroginástica</span></div></div>
+      <div class="tile rv up" style="--d:.52s"><span class="ib"><svg class="ic" style="--d:.75s"><use href="#i-tag"/></svg></span><div><b>Planos e mensalidades</b><span>Valores claros, sem precisar perguntar</span></div></div>
+      <div class="tile rv up" style="--d:.59s"><span class="ib"><svg class="ic" style="--d:.8s"><use href="#i-clock"/></svg></span><div><b>Grade de horários</b><span>Turmas por dia e horário, fácil no celular</span></div></div>
+      <div class="tile rv up" style="--d:.66s"><span class="pk">Pacote 2+</span><span class="ib"><svg class="ic" style="--d:.85s"><use href="#i-cal"/></svg></span><div><b>Aula experimental</b><span>Agendamento em poucos toques</span></div></div>
+      <div class="tile rv up" style="--d:.73s"><span class="pk">Pacote 2+</span><span class="ib"><svg class="ic" style="--d:.9s"><use href="#i-clip"/></svg></span><div><b>Interesse em matrícula</b><span>Formulário com nome, idade e modalidade</span></div></div>
+      <div class="tile rv up" style="--d:.8s"><span class="ib"><svg class="ic" style="--d:.95s"><use href="#i-users"/></svg></span><div><b>Professores</b><span>Quem dá aula, com foto e experiência</span></div></div>
+      <div class="tile rv up" style="--d:.87s"><span class="ib"><svg class="ic" style="--d:1s"><use href="#i-photo"/></svg></span><div><b>Galeria de fotos</b><span>Piscina, aulas, festivais e a Copa</span></div></div>
+      <div class="tile rv up" style="--d:.94s"><span class="ib"><svg class="ic" style="--d:1.05s"><use href="#i-chat"/></svg></span><div><b>WhatsApp e Instagram</b><span>Contato em todas as páginas</span></div></div>
+      <div class="tile rv up" style="--d:1.01s"><span class="pk p3">Pacote 3</span><span class="ib"><svg class="ic" style="--d:1.1s"><use href="#i-panel"/></svg></span><div><b>Painel administrativo</b><span>Vocês atualizam e gerenciam os agendamentos</span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · NA PRÁTICA ============ -->
+  <section class="slide blue caus" id="s4" data-title="Na prática">
+    <div class="waves-bg"></div>
+    <div>
+      <p class="eyebrow rv lf">Na prática</p>
+      <h2 class="ttl"><span class="ln"><span>Da busca à</span></span><span class="ln"><span style="--d:.12s"><em>aula experimental.</em></span></span></h2>
+      <div class="steps" id="steps">
+        <div class="stp rv lf" style="--d:.5s"><b>1</b><div><strong>Escolhe a modalidade</strong>Infantil, adulto, hidroginástica</div></div>
+        <div class="stp rv lf" style="--d:.6s"><b>2</b><div><strong>Vê os horários da turma</strong>A grade já filtrada pela modalidade</div></div>
+        <div class="stp rv lf" style="--d:.7s"><b>3</b><div><strong>Agenda a aula experimental</strong>Confirma os dados num toque</div></div>
+        <div class="stp rv lf" style="--d:.8s"><b>4</b><div><strong>Chega no WhatsApp da escola</strong>Vocês só confirmam e recebem o aluno</div></div>
+      </div>
+    </div>
+    <div class="phc rv up" style="--d:.35s">
+      <div class="ring2"></div><div class="glow"></div>
+      <div class="phone-slot" data-steps="steps"></div>
+      <div class="phnote">Simulação ilustrativa</div>
+    </div>
+  </section>
+
+  <!-- ============ 5 · INVESTIMENTO ============ -->
+  <section class="slide caus" id="s5" data-title="Investimento">
+    <div class="head">
+      <div>
+        <p class="eyebrow rv lf">Investimento</p>
+        <h2 class="ttl"><span class="ln"><span>Escolha o <em>formato.</em></span></span></h2>
+      </div>
+      <span class="pill rv rt" style="--d:.4s">✦ Valores iniciais, ajustados à rotina da escola</span>
+    </div>
+    <div class="cards">
+      <div class="inv rv up" style="--d:.5s">
+        <span class="lb">Pacote 1</span><h4>Site institucional</h4>
+        <div class="val"><small>R$</small><span class="count" data-to="1500" data-delay="700">0</span></div><p class="once">pagamento único</p>
+        <ul><li>Site responsivo com a identidade da Aquática</li><li>Modalidades, planos e mensalidades</li><li>Grade de horários e professores</li><li>Galeria de fotos</li><li>WhatsApp, Instagram e mapa</li></ul>
+        <p class="plus">Para apresentar a escola e tirar as dúvidas.</p>
+      </div>
+      <div class="inv star rv up" style="--d:.65s">
+        <span class="rib">Recomendado para 2027</span>
+        <span class="lb">Pacote 2</span><h4>Site + aula experimental</h4>
+        <div class="val"><small>R$</small><span class="count" data-to="2000" data-delay="850">0</span></div><p class="once">pagamento único</p>
+        <ul><li class="all">Tudo do Pacote 1</li><li>Agendamento de aula experimental</li><li>Formulário de interesse em matrícula</li><li>Pedidos chegando prontos no WhatsApp</li></ul>
+        <p class="plus">Para captar alunos na temporada de matrículas.</p>
+      </div>
+      <div class="inv rv up" style="--d:.8s">
+        <span class="lb">Pacote 3</span><h4>Site com painel e gestão</h4>
+        <div class="val"><small>R$</small><span class="count" data-to="3000" data-delay="1000">0</span></div><p class="once">pagamento único</p>
+        <ul><li class="all">Tudo do Pacote 2</li><li>Painel administrativo</li><li>Vocês atualizam horários, planos e fotos</li><li>Gestão dos agendamentos num só lugar</li></ul>
+        <p class="plus">Para organizar a rotina, não só divulgar.</p>
+      </div>
+    </div>
+    <div class="foot rv up" style="--d:1s">
+      <p><b>Valores iniciais:</b> ainda não sei como a Aquática organiza alunos e horários hoje. Depois de uma conversa rápida, ajusto o pacote à realidade da escola.</p>
+      <p><b>Domínio à parte</b> (ex.: aquatica.com.br): registrado no nome da escola, cerca de R$ 40 por ano.</p>
+    </div>
+  </section>
+
+  <!-- ============ 6 · MANUTENÇÃO ============ -->
+  <section class="slide dark caus" id="s6" data-title="Manutenção">
+    <div class="waves-bg"></div>
+    <div>
+      <p class="eyebrow rv lf">Manutenção mensal · opcional</p>
+      <h2 class="ttl"><span class="ln"><span>Site sempre</span></span><span class="ln"><span style="--d:.12s"><em>em dia com a escola.</em></span></span></h2>
+      <p class="lead rv up" style="--d:.4s;margin-top:30px">Turma nova, horário que muda no semestre, foto do festival, valor reajustado: com a manutenção, <b>eu cuido disso pra vocês</b>.</p>
       <div class="feats">
-        <div class="ft rv up" style="--d:.5s"><i data-ic="swim"></i><div><h3>Modalidades</h3><p>Natação bebê, infantil, adulto e o que mais a escola oferecer.</p></div></div>
-        <div class="ft rv up" style="--d:.58s"><i data-ic="tag"></i><div><h3>Planos e mensalidades</h3><p>Valores claros, sem o cliente precisar perguntar.</p></div></div>
-        <div class="ft rv up" style="--d:.66s"><i data-ic="clock"></i><div><h3>Grade de horários</h3><p>Turmas por dia e horário, fácil de consultar no celular.</p></div></div>
-        <div class="ft hl rv up" style="--d:.74s"><span class="new">Capta alunos</span><i data-ic="cal"></i><div><h3>Aula experimental</h3><p>Agendamento em poucos toques, direto pro WhatsApp.</p></div></div>
-        <div class="ft rv up" style="--d:.82s"><i data-ic="form"></i><div><h3>Interesse em matrícula</h3><p>Formulário que já chega com nome, idade e modalidade.</p></div></div>
-        <div class="ft rv up" style="--d:.9s"><i data-ic="users"></i><div><h3>Professores</h3><p>Quem dá aula, com foto e experiência: passa confiança.</p></div></div>
-        <div class="ft rv up" style="--d:.98s"><i data-ic="photo"></i><div><h3>Galeria da estrutura</h3><p>Piscina, vestiários e aulas: a pessoa vê antes de vir.</p></div></div>
-        <div class="ft rv up" style="--d:1.06s"><i data-ic="wa"></i><div><h3>WhatsApp e Instagram</h3><p>Botão de contato em todas as páginas e o feed integrado.</p></div></div>
-        <div class="ft hl rv up" style="--d:1.14s"><span class="new">Autonomia</span><i data-ic="panel"></i><div><h3>Painel da escola</h3><p>Vocês mesmos atualizam horários, planos, fotos e professores.</p></div></div>
+        <div class="feat rv lf" style="--d:.55s"><span class="ib"><svg class="ic" style="--d:.8s"><use href="#i-clock"/></svg></span>Horários, turmas e planos atualizados sempre que mudarem</div>
+        <div class="feat rv lf" style="--d:.65s"><span class="ib"><svg class="ic" style="--d:.9s"><use href="#i-photo"/></svg></span>Fotos novas de festivais, copas e eventos</div>
+        <div class="feat rv lf" style="--d:.75s"><span class="ib"><svg class="ic" style="--d:1s"><use href="#i-shield"/></svg></span>Site e agendamentos funcionando, com segurança</div>
       </div>
+    </div>
+    <div class="mcard rv rt px" style="--d:.3s;--dp:-10">
+      <h5>O que a manutenção cobre</h5>
+      <ul class="yes"><li>Atualização de horários, planos, fotos e textos</li><li>Suporte se algo falhar no site</li><li>Agendamentos e painel sempre funcionando</li><li>Acompanhamento do site e do domínio</li><li>Atendimento direto comigo pelo WhatsApp</li></ul>
+      <h5>Fica à parte</h5>
+      <ul class="no"><li>Novas páginas ou novas funções, sempre orçadas antes</li><li>Registro anual do domínio</li></ul>
+      <p class="mprice">R$ 150 a 300<small>/mês</small></p>
+      <p class="mfine">Opcional, contratada à parte do site. O valor depende do pacote escolhido: quanto mais funções (agendamentos, painel), mais acompanhamento.</p>
     </div>
   </section>
 
-  <!-- ============ S4 COMO FUNCIONA ============ -->
-  <section class="slide" id="s4" data-title="Como funciona">
-    <div class="noise"></div>
-    <div class="in">
-      <div class="g">
-        <div class="lft-c">
-          <div class="kick rv lft" style="--d:.1s">Na prática</div>
-          <h2 class="ttl rv up" style="--d:.2s;--mfs:118px">Da busca à<br><em>aula experimental</em></h2>
-          <div class="steps" id="steps">
-            <div class="stp rv lft" style="--d:.5s"><b>1</b><div><strong>Escolhe a modalidade</strong>Bebê, infantil, adulto…</div></div>
-            <div class="stp rv lft" style="--d:.62s"><b>2</b><div><strong>Vê o horário da turma</strong>A grade já filtrada pra modalidade</div></div>
-            <div class="stp rv lft" style="--d:.74s"><b>3</b><div><strong>Agenda a experimental</strong>Confirma os dados num toque</div></div>
-            <div class="stp rv lft" style="--d:.86s"><b>4</b><div><strong>Chega no WhatsApp</strong>Vocês só confirmam e recebem o aluno</div></div>
-          </div>
-        </div>
-        <div class="phc rv up" style="--d:.35s">
-          <div class="ring"></div><div class="glow"></div>
-          <div class="phone-slot" data-steps="steps"></div>
-          <div class="note">Simulação ilustrativa</div>
-        </div>
-      </div>
+  <!-- ============ 7 · CONDIÇÕES ============ -->
+  <section class="slide caus" id="s7" data-title="Condições">
+    <div>
+      <p class="eyebrow rv lf">Condições</p>
+      <h2 class="ttl"><span class="ln"><span>Tudo <em>combinado</em></span></span><span class="ln"><span style="--d:.12s">e às claras.</span></span></h2>
+      <p class="lead rv up" style="--d:.4s">A ideia é deixar o site <b>no ar antes do pico de matrículas</b> do começo do ano.</p>
     </div>
+    <dl class="terms rv rt" style="--d:.3s">
+      <div><dt><svg class="ic" style="--d:.6s"><use href="#i-cash"/></svg>Site</dt><dd>50% na aprovação e 50% na entrega, via Pix ou transferência: <b>R$ 750 + R$ 750</b>, <b>R$ 1.000 + R$ 1.000</b> ou <b>R$ 1.500 + R$ 1.500</b>, conforme o pacote</dd></div>
+      <div><dt><svg class="ic" style="--d:.7s"><use href="#i-repeat"/></svg>Manutenção</dt><dd>Opcional, de R$ 150 a R$ 300 por mês a partir da publicação</dd></div>
+      <div><dt><svg class="ic" style="--d:.8s"><use href="#i-clock"/></svg>Prazo</dt><dd>Combinado na aprovação, mirando o começo das matrículas</dd></div>
+      <div><dt><svg class="ic" style="--d:.9s"><use href="#i-sparkle"/></svg>Garantia</dt><dd>30 dias de ajustes após a entrega, sem custo</dd></div>
+      <div><dt><svg class="ic" style="--d:1s"><use href="#i-link"/></svg>Domínio</dt><dd>À parte (ex.: aquatica.com.br), no nome da escola, cerca de R$ 40 por ano</dd></div>
+      <div><dt><svg class="ic" style="--d:1.1s"><use href="#i-cal"/></svg>Validade</dt><dd>Esta proposta vale por 15 dias, até 1º de janeiro de 2027</dd></div>
+    </dl>
   </section>
 
-  <!-- ============ S5 EXEMPLO ============ -->
-  <section class="slide" id="s5" data-title="Exemplo real">
-    <div class="noise"></div>
-    <div class="in">
-      <div class="g">
-        <div>
-          <div class="kick rv lft" style="--d:.1s">Exemplo real</div>
-          <h2 class="ttl rv up" style="--d:.2s;--mfs:130px">Já tem site<br><em>meu no ar</em></h2>
-          <div class="uline" style="--d:.5s"></div>
-          <p class="lead split" data-d=".5">O site do <strong>Clube da Gravata</strong> foi feito por mim e está no ar, com painel pra loja se atualizar sozinha e pedido pelo WhatsApp. O da Aquática segue o mesmo padrão, com a <strong>cara da escola</strong>.</p>
-          <span class="url rv up" style="--d:1.2s">clube-da-gravata<span>.vercel.app</span></span>
-          <a class="btn rv up" style="--d:1.35s" href="https://clube-da-gravata.vercel.app" target="_blank" rel="noopener">Abrir o site exemplo <i data-ic="link"></i></a>
-        </div>
-        <div class="bwrap rv rgt" style="--d:.4s">
-          <div class="brw">
-            <div class="bar"><i></i><i></i><i></i><span>clube-da-gravata.vercel.app</span></div>
-            <div class="vw"><div class="fb">Carregando o site exemplo…<br>Se não aparecer, toque em <b>“Abrir o site exemplo”</b>.</div><iframe id="demo" title="Site exemplo: Clube da Gravata" loading="lazy"></iframe></div>
-          </div>
-          <div class="badge2">Feito<br>por<br>Lucas</div>
-        </div>
-      </div>
+  <!-- ============ 8 · PRÓXIMOS PASSOS E ACEITE ============ -->
+  <section class="slide blue caus" id="s8" data-title="Próximos passos">
+    <div class="waves-bg"></div>
+    <p class="eyebrow rv lf">Próximos passos</p>
+    <h2 class="ttl"><span class="ln"><span>Do “sim” ao <em>site no ar.</em></span></span></h2>
+    <div class="tl">
+      <div class="st rv up" style="--d:.5s"><span class="dot">01</span><h4>Conversa rápida</h4><p>Entendo como vocês organizam alunos e horários e fechamos o pacote.</p></div>
+      <div class="st rv up" style="--d:.8s"><span class="dot">02</span><h4>Conteúdo</h4><p>Vocês mandam fotos, modalidades, planos e horários, do jeito mais fácil.</p></div>
+      <div class="st rv up" style="--d:1.1s"><span class="dot">03</span><h4>Revisão</h4><p>Vocês conferem tudo e pedem os ajustes que quiserem.</p></div>
+      <div class="st rv up" style="--d:1.4s"><span class="dot">04</span><h4>Site no ar</h4><p>Publicado e com o link no Google, no Maps e na bio do Instagram.</p></div>
     </div>
-  </section>
-
-  <!-- ============ S6 INVESTIMENTO ============ -->
-  <section class="slide" id="s6" data-title="Investimento">
-    <div class="noise"></div>
-    <div class="in">
-      <div class="head">
-        <div>
-          <div class="kick rv lft" style="--d:.1s">Investimento</div>
-          <h2 class="ttl rv up" style="--d:.2s;--mfs:118px">Escolha o <em>pacote</em></h2>
-        </div>
-        <p class="lead split" data-d=".4">Valores iniciais: depois de entender como vocês organizam <strong>alunos e horários</strong>, ajusto o pacote pra rotina da Aquática.</p>
+    <div class="accept rv up" style="--d:1.8s">
+      <div class="ctas">
+        <a class="btn wh pulse" id="approveCta" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Aprovar proposta</a>
+        <a class="btn gh" id="askCta" href="#" target="_blank" rel="noopener">Tirar uma dúvida</a>
       </div>
-      <div class="plans">
-        <div class="plan rv up" style="--d:.4s">
-          <span class="tg">Pacote 1</span>
-          <h3>Site<br>institucional</h3>
-          <div class="pr"><small>R$</small><span class="count" data-to="1500" data-delay="600">0</span></div>
-          <p class="ps">pagamento único</p>
-          <ul>
-            <li><i data-ic="check"></i>Modalidades, planos e mensalidades</li>
-            <li><i data-ic="check"></i>Grade de horários e professores</li>
-            <li><i data-ic="check"></i>Galeria da estrutura</li>
-            <li><i data-ic="check"></i>WhatsApp e Instagram integrados</li>
-          </ul>
-        </div>
-        <div class="plan best rv up" style="--d:.55s">
-          <span class="rec">Recomendado</span>
-          <span class="tg">Pacote 2</span>
-          <h3>Site + aula<br>experimental</h3>
-          <div class="pr"><small>R$</small><span class="count" data-to="2000" data-delay="750">0</span></div>
-          <p class="ps">pagamento único</p>
-          <ul>
-            <li class="pl"><i data-ic="check"></i>Tudo do Pacote 1</li>
-            <li><i data-ic="check"></i>Agendamento de aula experimental</li>
-            <li><i data-ic="check"></i>Formulário de interesse em matrícula</li>
-            <li><i data-ic="check"></i>Pedidos chegando prontos no WhatsApp</li>
-          </ul>
-        </div>
-        <div class="plan rv up" style="--d:.7s">
-          <span class="tg">Pacote 3</span>
-          <h3>Site completo<br>com painel</h3>
-          <div class="pr"><small>R$</small><span class="count" data-to="3000" data-delay="900">0</span></div>
-          <p class="ps">pagamento único</p>
-          <ul>
-            <li class="pl"><i data-ic="check"></i>Tudo do Pacote 2</li>
-            <li><i data-ic="check"></i>Painel pra atualizar horários, planos e fotos</li>
-            <li><i data-ic="check"></i>Gestão dos agendamentos num só lugar</li>
-          </ul>
-        </div>
-      </div>
-      <div class="maint rv up" style="--d:1s"><i data-ic="tool"></i><b>Manutenção <span>opcional</span></b><p><strong>R$ 150 a R$ 300 por mês</strong>, conforme o pacote: atualizações, ajustes e suporte. Domínio próprio (ex.: aquatica.com.br) é opcional e pago à parte.</p></div>
-    </div>
-  </section>
-
-  <!-- ============ S7 ETAPAS ============ -->
-  <section class="slide light" id="s7" data-title="Etapas">
-    <div class="noise"></div>
-    <div class="in">
-      <div class="head">
-        <div>
-          <div class="kick rv lft" style="--d:.1s">Passo a passo</div>
-          <h2 class="ttl rv up" style="--d:.2s;--mfs:118px">Como a gente<br><em>começa</em></h2>
-        </div>
-        <p class="lead split" data-d=".5">A ideia é deixar o site <strong>no ar antes do pico de matrículas</strong> do começo do ano.</p>
-      </div>
-      <div class="tl">
-        <div class="tl-line dk"><i></i></div>
-        <div class="tp rv up" style="--d:.5s;--ld:1s"><div class="n">1</div><div class="card"><h3>Conversa rápida</h3><p>Entendo as modalidades, os horários e como vocês organizam os alunos hoje.</p></div></div>
-        <div class="tp rv up" style="--d:.65s;--ld:1.6s"><div class="n">2</div><div class="card"><h3>Vocês mandam o material</h3><p>Fotos da estrutura, planos, valores, professores e o número do WhatsApp.</p></div></div>
-        <div class="tp rv up" style="--d:.8s;--ld:2.2s"><div class="n">3</div><div class="card"><h3>Eu monto e vocês revisam</h3><p>Site com a identidade da Aquática. Vocês pedem os ajustes e a gente deixa redondo.</p></div></div>
-        <div class="tp end rv up" style="--d:.95s;--ld:2.8s"><div class="n">4</div><div class="card"><h3>Site no ar</h3><p>Link no Google, no Maps e na bio do Instagram, pronto pra receber alunos.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ S8 CONTATO ============ -->
-  <section class="slide" id="s8" data-title="Bora fechar?">
-    <div class="bgword"><span>LUCAS. LUCAS. LUCAS.</span><span>LUCAS. LUCAS. LUCAS.</span></div>
-    <div class="in">
-      <div class="g">
-        <div>
-          <div class="kick rv lft" style="--d:.1s">Próximo passo</div>
-          <h2 class="ttl rv up" style="--d:.2s">Bora cair<br><em>na água?</em></h2>
-          <div class="uline" style="--d:.6s"></div>
-          <p class="lead split" data-d=".6">Me chama que a gente marca uma conversa rápida e escolhe o pacote ideal pra Aquática. Qualquer dúvida, <strong>pode perguntar</strong>.</p>
-        </div>
-        <div class="me rv rgt" style="--d:.5s">
-          <div class="who"><div class="av">L</div><div><h3>Lucas</h3><span>Desenvolvimento de sites</span></div></div>
-          <ul>
-            <li class="rv up" style="--d:.9s"><i data-ic="check"></i>Pacotes a partir de R$ 1.500</li>
-            <li class="rv up" style="--d:1s"><i data-ic="check"></i>Aula experimental agendada no WhatsApp</li>
-            <li class="rv up" style="--d:1.1s"><i data-ic="check"></i>No ar antes das matrículas de 2027</li>
-          </ul>
-          <a class="btn wsp pulse rv up" id="cta" style="--d:1.3s" target="_blank" rel="noopener"><i data-ic="wa"></i><span id="cta-t">Chamar no WhatsApp</span></a>
-        </div>
+      <div class="signs">
+        <div><i></i><b>Aquática</b><span>Contratante</span></div>
+        <div><i></i><b>Lucas</b><span>Desenvolvimento web</span></div>
       </div>
     </div>
   </section>
@@ -758,55 +674,82 @@ i{font-style:normal}
 </div>
 
 <div id="ui">
-  <button class="nb" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nb" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
   <div id="dots"></div>
-  <button class="nb" id="next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <span id="count">01 / 08</span>
+  <button class="nb" id="next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
   <button class="nb" id="fs" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
 
 <script>
-/* ======== CONFIGURAÇÃO — edite aqui ======== */
-const MEU_WHATSAPP = '5531995463588';  // só números, com DDI + DDD
-const MSG_WHATSAPP = 'Fala Lucas! Vi a proposta do site da Aquática e quero conversar.';
-/* =========================================== */
-
 (() => {
-  const IC = {
-    swim:'M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 14c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M16.5 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 11l5-4.5 4 2.5 2.5 2.5',
-    clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.5 2',
-    cal:'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8 13h3M8 16.5h3M14 15l1.5 1.5L19 13',
-    tag:'M3 12V3h9l9 9-9 9zM7.5 7.5h.01',
-    form:'M8.5 3.5h7v3h-7zM6.5 5H5v16h14V5h-1.5M8.5 11h7M8.5 15h5',
-    users:'M12 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7.5 19v-3a4.5 4.5 0 0 1 9 0v3zM2 19v-2.5A3 3 0 0 1 6.5 14M22 19v-2.5a3 3 0 0 0-4.5-2.5',
-    photo:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9h.01',
-    panel:'M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-3 2 2 4-4',
-    tool:'M14.5 6.5a4 4 0 0 0 5 5L21 13l-8 8-3-3 6.5-6.5zM14.5 6.5L13 5a4 4 0 0 0-5.5 5.5L3 15l3 3 4.5-4.5',
-    ig:'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.3 6.7h.01',
-    web:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
-    wa:'M4 20l1.3-3.9A8 8 0 1 1 8 19zM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 1c-1.1-.5-2.2-1.6-2.7-2.7l1-1-1-2z',
-    phone:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18.5h2',
-    check:'M5 12.5l4.5 4.5L19 7',
-    user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4-6 8-6s7 2 8 6',
-    search:'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM20 20l-4.8-4.8',
-    link:'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6'
-  };
+  /* ======== CONFIGURAÇÃO ======== */
+  const LUCAS_WA = '5531995463588';
+  const MSG_OK = 'Olá, Lucas! Vi a proposta do site da Aquática e quero seguir com o Pacote ___.';
+  const MSG_DUV = 'Olá, Lucas! Vi a proposta do site da Aquática e tenho uma dúvida:';
+  /* ============================== */
 
-  /* ---- celular simulando o site da Aquática ---- */
-  const phoneHTML = () => `
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const root = document.documentElement;
+  const touch = matchMedia('(hover: none)').matches || 'ontouchstart' in window;
+  const mob = innerWidth < 820 || innerHeight > innerWidth * 1.05;
+  if (mob) root.classList.add('mob');
+
+  /* ---- ícones ---- */
+  const ICONS = {
+    swim: '<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><circle cx="16.5" cy="7" r="2"/><path d="M4 13l5-4.5 4 2.5 2.5 2.5"/>',
+    tag: '<path d="M3 12V3h9l9 9-9 9z"/><path d="M7.5 7.5h.01"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+    clip: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    photo: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6M15.5 9h.01"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    panel: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+    repeat: '<path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>',
+    sparkle: '<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  };
+  $('#defs').insertAdjacentHTML('beforeend', Object.entries(ICONS).map(([k, v]) =>
+    `<symbol id="i-${k}" viewBox="0 0 24 24">${v.replace(/<(path|rect|circle)/g, '<$1 pathLength="1"')}</symbol>`).join(''));
+
+  /* ---- ondas ---- */
+  const WAVE = '<svg viewBox="0 0 2880 200" preserveAspectRatio="none"><path d="M0 100 Q 180 40 360 100 T 720 100 T 1080 100 T 1440 100 T 1800 100 T 2160 100 T 2520 100 T 2880 100 V200 H0Z"/></svg>';
+  $$('.waves-bg').forEach(w => w.innerHTML = WAVE + WAVE);
+  const WIPEW = '<svg viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 45 Q 120 0 240 45 T 480 45 T 720 45 T 960 45 T 1200 45 T 1440 45 T 1680 45 T 1920 45 T 2160 45 T 2400 45 T 2640 45 T 2880 45 V90 H0Z"/></svg>';
+  $$('#wipe b').forEach(b => b.innerHTML = WIPEW);
+
+  /* ---- bolhas da intro ---- */
+  const intro = $('#intro');
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement('i'); b.className = 'bub';
+    const s = 6 + Math.random() * 18;
+    b.style.cssText = `left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${4 + Math.random() * 5}s;animation-delay:${1 + Math.random() * 3}s`;
+    intro.appendChild(b);
+  }
+
+  /* ---- CTAs ---- */
+  $('#approveCta').href = `https://wa.me/${LUCAS_WA}?text=${encodeURIComponent(MSG_OK)}`;
+  $('#askCta').href = `https://wa.me/${LUCAS_WA}?text=${encodeURIComponent(MSG_DUV)}`;
+
+  /* ---- celular simulado ---- */
+  const phoneHTML = `
   <div class="phone"><div class="scr"><div class="app">
     <div class="ap-st"><span>9:41</span><span>●●●</span></div>
     <div class="ap-top"><img src="logo-aquatica.png" alt=""><span class="ap-rate"><b>★</b>4,8</span></div>
     <div class="ap-hero"><small>MATRÍCULAS 2027</small><b>Natação pra<br>todas as idades</b><i>Agendar aula experimental</i></div>
     <div class="ap-sec">Modalidades<span>ver todas</span></div>
-    <div class="ap-chips"><i class="on">Bebê</i><i>Infantil</i><i>Adulto</i><i>Hidro</i></div>
-    <div class="ap-sec">Horários<span class="hm">Natação Bebê</span></div>
+    <div class="ap-chips"><i class="on">Adulto</i><i>Infantil</i><i>Hidroginástica</i></div>
+    <div class="ap-sec">Horários<span class="hm">Natação Adulto</span></div>
     <div class="slots">
-      <div class="slot"><span class="dy">SEG<br>QUA</span><div><b class="sn">08:00 · Turma A</b><small>45 min · vagas abertas</small></div><span class="ag">Agendar</span></div>
-      <div class="slot"><span class="dy">TER<br>QUI</span><div><b class="sn">09:00 · Turma B</b><small>45 min · vagas abertas</small></div><span class="ag">Agendar</span></div>
-      <div class="slot"><span class="dy">SÁB</span><div><b class="sn">10:00 · Turma C</b><small>45 min · últimas vagas</small></div><span class="ag">Agendar</span></div>
+      <div class="slot"><span class="dy">SEG<br>QUA</span><div><b class="sn">06:30 · Turma A</b><small>50 min · vagas abertas</small></div><span class="ag">Agendar</span></div>
+      <div class="slot"><span class="dy">TER<br>QUI</span><div><b class="sn">19:00 · Turma B</b><small>50 min · vagas abertas</small></div><span class="ag">Agendar</span></div>
+      <div class="slot"><span class="dy">SÁB</span><div><b class="sn">09:00 · Turma C</b><small>50 min · últimas vagas</small></div><span class="ag">Agendar</span></div>
     </div>
-    <div class="ap-fab"><i data-ic="wa" data-s></i></div>
+    <div class="ap-fab"><svg><use href="#wa"/></svg></div>
     <div class="dim"></div>
     <div class="sheet">
       <h4>Aula experimental</h4>
@@ -814,9 +757,9 @@ const MSG_WHATSAPP = 'Fala Lucas! Vi a proposta do site da Aquática e quero con
       <div class="row"><span>Modalidade</span><b>Natação Infantil</b></div>
       <div class="row"><span>Turma</span><b>Ter e Qui · 15:00</b></div>
       <div class="row"><span>Aluno</span><b>Pedro, 6 anos</b></div>
-      <div class="wabtn"><i data-ic="wa" data-s></i>Agendar pelo WhatsApp</div>
+      <div class="wabtn"><svg><use href="#wa"/></svg>Agendar pelo WhatsApp</div>
     </div>
-    <div class="wa">
+    <div class="wa-scr">
       <div class="wa-h"><span class="av"><img src="logo-aquatica.png" alt=""></span><div><b>Aquática</b><small>online</small></div></div>
       <div class="wa-b">
         <span class="wa-day">HOJE</span>
@@ -827,139 +770,36 @@ const MSG_WHATSAPP = 'Fala Lucas! Vi a proposta do site da Aquática e quero con
     </div>
     <div class="tap"></div>
   </div></div></div>`;
-  document.querySelectorAll('.phone-slot').forEach(s => s.innerHTML = phoneHTML());
+  $$('.phone-slot').forEach(s => s.innerHTML = phoneHTML);
 
-  /* ---- icons ---- */
-  document.querySelectorAll('[data-ic]').forEach(el => {
-    const d = IC[el.dataset.ic]; if (!d) return;
-    const cls = el.hasAttribute('data-s') ? 'ics' : 'ic';
-    el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="${cls}" pathLength="1" d="${d}"/></svg>`;
-  });
-
-  /* ---- WhatsApp CTA ---- */
-  const cta = document.getElementById('cta');
-  const num = MEU_WHATSAPP.replace(/\D/g,'');
-  if (num) {
-    cta.href = `https://wa.me/${num}?text=${encodeURIComponent(MSG_WHATSAPP)}`;
-    const loc = num.replace(/^55/,'');
-    if (loc.length >= 10) document.getElementById('cta-t').textContent = `(${loc.slice(0,2)}) ${loc.slice(2,-4)}-${loc.slice(-4)}`;
-  } else { cta.removeAttribute('href'); cta.style.cursor = 'default'; }
-
-  const stage = document.getElementById('stage');
-  const slides = [...document.querySelectorAll('.slide')];
-  const N = slides.length;
-  let cur = -1, busy = false;
-
-  /* ---- chrome ---- */
-  slides.forEach((s,i) => {
-    if (i === 0) return;
-    s.insertAdjacentHTML('beforeend',
-      `<div class="chrome rv blr"><b>LUCAS<span>.</span></b><em>Proposta · Site Aquática</em></div>` +
-      `<div class="pgn rv blr">${String(i+1).padStart(2,'0')}<span>/${String(N).padStart(2,'0')}</span></div>`);
-  });
-
-  /* ---- escala do palco ---- */
-  let mob = false, SW = 1920, SH = 1080;
-  const touch = matchMedia('(hover: none)').matches || 'ontouchstart' in window;
-  document.documentElement.classList.toggle('touch', touch);
-  function fit(){
-    const vv = window.visualViewport;
-    const iw = Math.round(vv ? vv.width : innerWidth), ih = Math.round(vv ? vv.height : innerHeight);
-    mob = ih > iw;
-    document.documentElement.classList.toggle('mob', mob);
-    if (mob) { SW = 1080; SH = Math.max(1700, Math.round(1080 * ih / iw)); }
-    else { SW = 1920; SH = 1080; }
-    stage.style.width = SW + 'px'; stage.style.height = SH + 'px';
-    stage.style.setProperty('--xh', Math.max(0, SH - 1920) + 'px');
-    stage.style.setProperty('--sh', SH + 'px');
-    const s = Math.min(iw/SW, ih/SH);
-    stage.style.transform = `scale(${s}) translate(-50%,-50%)`;
-    fitSlides();
-  }
-  function fitSlides(){
-    document.querySelectorAll('.slide .in').forEach(el => { el.style.transform = ''; el.style.top = ''; });
-    if (!mob) return;
-    const TOP = 170, BOT = 150;
-    document.querySelectorAll('.slide .in').forEach(el => {
-      const avail = SH - TOP - BOT;
-      const h = el.offsetHeight;
-      const k = Math.min(1, avail / h);
-      el.style.transform = `scale(${k})`;
-      el.style.top = (TOP + Math.max(0, (avail - h*k) / 2)) + 'px';
-    });
-  }
-  let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(fit, 120); });
-  addEventListener('orientationchange', () => setTimeout(fit, 300));
-  if (window.visualViewport) visualViewport.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(fit, 120); });
-  addEventListener('pageshow', () => setTimeout(fit, 50));
-
-  /* ---- palavras do texto ---- */
-  document.querySelectorAll('.split').forEach(p => {
-    const base = parseFloat(p.dataset.d || 0);
-    const walk = (node) => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(w => {
-            if (!w) return;
-            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
-            const s = document.createElement('span'); s.className = 'word'; s.textContent = w; frag.appendChild(s);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    };
-    walk(p);
-    p.querySelectorAll('.word').forEach((w,i) => w.style.transitionDelay = (base + i*0.028).toFixed(3)+'s');
-  });
-
-  /* ---- contadores ---- */
-  const fmt = n => Math.round(n).toLocaleString('pt-BR');
-  function runCounters(sl){
-    sl.querySelectorAll('.count').forEach(el => {
-      const to = +el.dataset.to, delay = +(el.dataset.delay||0), dur = 1900;
-      el.textContent = '0';
-      setTimeout(() => {
-        const t0 = performance.now();
-        const step = t => {
-          const k = Math.max(0, Math.min(1,(t-t0)/dur)), e = 1 - Math.pow(2,-10*k);
-          el.textContent = fmt(to*(k===1?1:e));
-          if (k<1 && sl.classList.contains('active')) requestAnimationFrame(step); else el.textContent = fmt(to);
-        };
-        requestAnimationFrame(step);
-      }, delay);
-    });
-  }
-
-  /* ---- demonstração no celular ---- */
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  function runPhones(sl){
-    sl.querySelectorAll('.phone-slot').forEach(async slot => {
+  function runPhones(sl) {
+    $$('.phone-slot', sl).forEach(async slot => {
       const tok = Symbol(); slot._tok = tok;
       const alive = () => slot._tok === tok && sl.classList.contains('active');
       const q = s => slot.querySelector(s), qa = s => [...slot.querySelectorAll(s)];
       const ph = slot.firstElementChild, app = q('.app'), tap = q('.tap');
       const chips = qa('.ap-chips i'), slots = qa('.slot'), names = qa('.sn'), dys = qa('.dy'), hm = q('.hm');
-      const BEBE = [['SEG<br>QUA','08:00 · Turma A'],['TER<br>QUI','09:00 · Turma B'],['SÁB','10:00 · Turma C']];
-      const INF  = [['SEG<br>QUA','14:00 · Turma A'],['TER<br>QUI','15:00 · Turma B'],['SÁB','09:00 · Turma C']];
-      const setGrade = (g, label) => { g.forEach((r,i) => { dys[i].innerHTML = r[0]; names[i].textContent = r[1]; }); hm.textContent = label; };
+      const AD = [['SEG<br>QUA', '06:30 · Turma A'], ['TER<br>QUI', '19:00 · Turma B'], ['SÁB', '09:00 · Turma C']];
+      const INF = [['SEG<br>QUA', '14:00 · Turma A'], ['TER<br>QUI', '15:00 · Turma B'], ['SÁB', '10:00 · Turma C']];
+      const setGrade = (g, label) => { g.forEach((r, i) => { dys[i].innerHTML = r[0]; names[i].textContent = r[1]; }); hm.textContent = label; };
       const stepsEl = slot.dataset.steps ? document.getElementById(slot.dataset.steps) : null;
-      const mark = i => stepsEl && [...stepsEl.children].forEach((c,j)=>c.classList.toggle('on', j===i));
+      const mark = i => stepsEl && [...stepsEl.children].forEach((c, j) => c.classList.toggle('on', j === i));
       const moveTo = el => {
-        let x = el.offsetWidth/2, y = el.offsetHeight/2, n = el;
+        let x = el.offsetWidth / 2, y = el.offsetHeight / 2, n = el;
         while (n && n !== app) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
         tap.style.left = x + 'px'; tap.style.top = y + 'px';
       };
       const press = () => { tap.classList.remove('press'); void tap.offsetWidth; tap.classList.add('press'); };
-      await sleep(sl.id === 's1' ? 2200 : 1200);
+      await sleep(1300);
       while (alive()) {
-        ph.classList.remove('st-sheet','st-wa','st-wa2');
-        chips.forEach((c,i)=>c.classList.toggle('on', i===0)); setGrade(BEBE,'Natação Bebê');
-        slots.forEach(s=>s.classList.remove('hit'));
+        ph.classList.remove('st-sheet', 'st-wa', 'st-wa2');
+        chips.forEach((c, i) => c.classList.toggle('on', i === 0)); setGrade(AD, 'Natação Adulto');
+        slots.forEach(s => s.classList.remove('hit'));
         tap.classList.remove('on'); mark(0);
         await sleep(900); if (!alive()) break;
         moveTo(chips[0]); await sleep(60); tap.classList.add('on'); moveTo(chips[1]); await sleep(800); if (!alive()) break;
-        press(); chips.forEach((c,i)=>c.classList.toggle('on', i===1)); setGrade(INF,'Natação Infantil'); mark(1);
+        press(); chips.forEach((c, i) => c.classList.toggle('on', i === 1)); setGrade(INF, 'Natação Infantil'); mark(1);
         await sleep(1100); if (!alive()) break;
         moveTo(slots[1].querySelector('.ag')); await sleep(800); if (!alive()) break;
         press(); slots[1].classList.add('hit');
@@ -976,94 +816,124 @@ const MSG_WHATSAPP = 'Fala Lucas! Vi a proposta do site da Aquática e quero con
     });
   }
 
-  /* ---- site exemplo (carrega só quando chega no slide) ---- */
-  function runDemo(sl){
-    const f = sl.querySelector('#demo');
-    if (f && !f.src) f.src = 'https://clube-da-gravata.vercel.app';
+  /* ---- contadores ---- */
+  const fmt = (n, dec) => n.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  function runCounters(sl) {
+    $$('.count', sl).forEach(el => {
+      const to = +el.dataset.to, dec = +(el.dataset.dec || 0), delay = +(el.dataset.delay || 300), dur = 1900;
+      el.textContent = fmt(0, dec);
+      setTimeout(() => {
+        const t0 = performance.now();
+        const step = t => {
+          const k = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(2, -10 * k);
+          el.textContent = fmt(k === 1 ? to : to * e, dec);
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, delay);
+    });
+  }
+  const run = sl => { runCounters(sl); runPhones(sl); };
+
+  const slides = $$('.slide'), N = slides.length, stage = $('#stage');
+  let cur = -1, busy = false;
+
+  /* ================= CELULAR: página rolável ================= */
+  if (mob) {
+    const fitM = () => {
+      const s = innerWidth / 1080;
+      stage.style.transform = `scale(${s})`;
+      $('#viewport').style.height = stage.offsetHeight * s + 'px';
+    };
+    fitM(); addEventListener('resize', fitM); addEventListener('pageshow', fitM);
+    document.fonts?.ready.then(fitM);
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && !e.target.classList.contains('active')) { e.target.classList.add('active'); run(e.target); }
+    }), { threshold: .15 });
+    const wake = () => slides.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < innerHeight * .85 && r.bottom > 0 && !s.classList.contains('active')) { s.classList.add('active'); run(s); } });
+    const endIntro = () => { if (intro.classList.contains('open')) return; intro.classList.add('open'); slides.forEach(s => io.observe(s)); wake(); addEventListener('scroll', wake, { passive: true }); setTimeout(() => intro.remove(), 1400); };
+    intro.addEventListener('click', endIntro);
+    setTimeout(endIntro, 4400);
+    return;
   }
 
-  /* ---- navegação ---- */
-  const dotsEl = document.getElementById('dots');
-  slides.forEach((s,i) => {
+  /* ================= DESKTOP: slides ================= */
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(${(innerWidth - 1920 * s) / 2}px, ${(innerHeight - 1080 * s) / 2}px) scale(${s})`;
+  }
+  fit(); addEventListener('resize', fit);
+
+  const dotsEl = $('#dots');
+  slides.forEach((s, i) => {
     const b = document.createElement('button');
     b.innerHTML = `<span>${s.dataset.title}</span>`; b.setAttribute('aria-label', s.dataset.title);
     b.onclick = () => go(i); dotsEl.appendChild(b);
   });
-  function activate(i){
-    slides.forEach((s,j)=>s.classList.toggle('active', j===i));
-    cur = i;
-    runCounters(slides[i]); runPhones(slides[i]); runDemo(slides[i]);
-    [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on', j===i));
-    document.getElementById('count').textContent = String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
-    document.getElementById('progress').style.width = ((i+1)/N*100)+'%';
-    try { history.replaceState(null,'','#'+(i+1)); } catch(e) {}
+  function activate(i) {
+    slides.forEach((s, j) => s.classList.toggle('active', j === i));
+    cur = i; run(slides[i]);
+    [...dotsEl.children].forEach((d, j) => d.classList.toggle('on', j === i));
+    $('#count').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+    $('#progress').style.width = ((i + 1) / N * 100) + '%';
+    try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
   }
-  const wipe = document.getElementById('wipe');
-  function go(i){
-    if (busy || i===cur || i<0 || i>=N || introOn) return;
+  const wipe = $('#wipe');
+  function go(i) {
+    if (busy || i === cur || i < 0 || i >= N || introOn) return;
     busy = true;
-    wipe.classList.toggle('back', i<cur);
+    wipe.classList.toggle('back', i < cur);
     wipe.classList.remove('run'); void wipe.offsetWidth; wipe.classList.add('run');
-    setTimeout(()=>activate(i), 480);
-    setTimeout(()=>{busy=false;}, 1000);
+    setTimeout(() => activate(i), 540);
+    setTimeout(() => { busy = false; }, 1100);
   }
-  const next = () => go(cur+1), prev = () => go(cur-1);
-  document.getElementById('next').onclick = next;
-  document.getElementById('prev').onclick = prev;
-  document.getElementById('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+  const next = () => go(cur + 1), prev = () => go(cur - 1);
+  $('#next').onclick = next; $('#prev').onclick = prev;
+  $('#fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.();
+  if (!document.fullscreenEnabled) $('#fs').style.display = 'none';
+
   addEventListener('keydown', e => {
-    if (introOn && ['ArrowRight',' ','Enter','PageDown'].includes(e.key)) { endIntro(); return; }
-    if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); next(); }
-    else if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
-    else if (e.key==='Home') go(0); else if (e.key==='End') go(N-1);
-    else if (e.key==='f' || e.key==='F') document.getElementById('fs').click();
+    if (introOn && ['ArrowRight', ' ', 'Enter', 'PageDown'].includes(e.key)) return endIntro();
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') go(0); else if (e.key === 'End') go(N - 1);
+    else if (e.key === 'f' || e.key === 'F') $('#fs').click();
   });
   let wheelLock = 0;
-  addEventListener('wheel', e => { if (introOn) return; const t=Date.now(); if (t-wheelLock<1100 || Math.abs(e.deltaY)<25) return; wheelLock=t; e.deltaY>0?next():prev(); }, {passive:true});
-  let tx=null, ty=null;
-  addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; showUi(); }, {passive:true});
-  addEventListener('touchmove', e => { e.preventDefault(); }, {passive:false});
-  ['gesturestart','gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), {passive:false}));
+  addEventListener('wheel', e => { if (introOn) return; const t = Date.now(); if (t - wheelLock < 1100 || Math.abs(e.deltaY) < 25) return; wheelLock = t; e.deltaY > 0 ? next() : prev(); }, { passive: true });
+  let tx = null, ty = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; showUi(); }, { passive: true });
   addEventListener('touchend', e => {
-    if (tx===null) return;
+    if (tx === null) return;
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = ty = null;
-    if (introOn) return;
-    if (Math.max(Math.abs(dx),Math.abs(dy)) < 45) return;
-    if (Math.abs(dx) > Math.abs(dy)) (dx<0 ? next() : prev());
-    else (dy<0 ? next() : prev());
+    if (introOn || Math.max(Math.abs(dx), Math.abs(dy)) < 45) return;
+    (Math.abs(dx) > Math.abs(dy) ? dx : dy) < 0 ? next() : prev();
   });
 
-  /* ---- parallax + ui ---- */
-  const ui = document.getElementById('ui'); let hideT;
-  function showUi(){ ui.classList.remove('hide'); clearTimeout(hideT); if (!touch) hideT = setTimeout(()=>ui.classList.add('hide'), 2600); }
+  const ui = $('#ui'); let hideT;
+  function showUi() { ui.classList.remove('hide'); clearTimeout(hideT); if (!touch) hideT = setTimeout(() => ui.classList.add('hide'), 2600); }
   addEventListener('mousemove', e => {
-    if (touch) return;
-    stage.style.setProperty('--mx', (e.clientX/innerWidth - .5).toFixed(3));
-    stage.style.setProperty('--my', (e.clientY/innerHeight - .5).toFixed(3));
+    stage.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+    stage.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
     showUi();
   });
-  if (!touch) hideT = setTimeout(()=>ui.classList.add('hide'), 4000);
-  if (!document.fullscreenEnabled) document.getElementById('fs').style.display = 'none';
+  hideT = setTimeout(() => ui.classList.add('hide'), 4500);
 
-  /* ---- tilt ---- */
-  if (!touch) document.querySelectorAll('.ft,.tp .card').forEach(c => {
-    c.addEventListener('mousemove', e => { const r=c.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-8px)`; });
-    c.addEventListener('mouseleave', () => c.style.transform='');
+  $$('.inv').forEach(c => {
+    c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(${c.classList.contains('star') ? -22 : -6}px)`; });
+    c.addEventListener('mouseleave', () => (c.style.transform = ''));
   });
 
   /* ---- intro ---- */
-  fit();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  const intro = document.getElementById('intro'); let introOn = true;
+  let introOn = true;
   const start = Math.max(1, Math.min(N, parseInt(location.hash.slice(1)) || 1)) - 1;
-  function endIntro(){
+  function endIntro() {
     if (!introOn) return; introOn = false;
     intro.classList.add('open'); activate(start);
-    setTimeout(()=>intro.remove(), 1500);
+    setTimeout(() => intro.remove(), 1400);
   }
   intro.addEventListener('click', endIntro);
-  intro.querySelector('.ind').addEventListener('animationend', () => setTimeout(endIntro, 700));
-  setTimeout(endIntro, 9000);
+  setTimeout(endIntro, 5000);
 })();
 </script>
 </body>
