@@ -80,3 +80,16 @@ footer a:hover{color:white;text-decoration:underline}
  :root{scroll-behavior:auto}
  *{transition:none!important}
 }
+main{overflow:clip}
+.pause{position:absolute;right:0;top:106%;width:36px;height:36px;border:1px solid;border-radius:50%;color:var(--blue);font-weight:bold}
+.pause:hover{background:var(--blue);color:white}
+h1 i{display:inline-block;font-style:normal}
+.deck{position:relative;display:block;transform-style:preserve-3d}
+.album{perspective:950px}
+@media(prefers-reduced-motion:no-preference){
+ .shot img{transition:none}
+ .project:hover img{transform:none}
+ article h3{transition:color .25s,translate .4s}
+ article:hover h3{color:var(--blue);translate:12px}
+}
+.shot{clip-path:inset(0 0 0 0)}

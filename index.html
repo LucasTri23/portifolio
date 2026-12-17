@@ -12,6 +12,7 @@
 <meta property="og:image" content="https://lucastri23.github.io/propostas/projetos/og-hub.jpg">
 <link rel="stylesheet" href="hub/style.css">
 <script defer src="hub/gsap.min.js"></script>
+<script defer src="hub/ScrollTrigger.min.js"></script>
 <script defer src="hub/motion.js"></script>
 </head>
 <body id="topo">
@@ -29,12 +30,13 @@
     <div class="actions"><a class="button" href="#projetos">Ver projetos ↓</a><a href="https://wa.me/5531995463588" target="_blank" rel="noopener">Pedir orçamento ↗</a></div>
   </div>
   <div class="album">
-    <button aria-label="Mostrar próxima foto de Lucas" disabled>
+    <button class="deck" aria-label="Mostrar próxima foto de Lucas" disabled>
       <img src="imgLucas/lucas-oculos.jpg" alt="Lucas de óculos escuros" fetchpriority="high">
       <img src="imgLucas/lucas-snowboard.jpg" alt="Lucas com snowboard">
       <img src="imgLucas/lucas-sorriso.jpg" alt="Lucas sorrindo na varanda">
       <img src="imgLucas/lucas-terno.jpg" alt="Lucas de terno azul">
     </button>
+    <button class="pause" hidden aria-label="Pausar animações">Ⅱ</button>
     <div class="star" aria-hidden="true">✳</div>
     <div class="note" hidden>clica na foto<svg viewBox="0 0 80 52" aria-hidden="true"><path d="M3 39Q57 54 67 5L50 16M67 5L74 24"/></svg></div>
   </div>
@@ -80,3 +82,4 @@
 </div></footer>
 </body>
 </html>
+
